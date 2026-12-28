@@ -1,0 +1,28 @@
+{
+  "id": "pangandaran-full-day",
+  "businessId": "samudra-tours",
+  "name": "Pangandaran Safe Day Tour",
+  "description": "Fictional nature, water and sunset itinerary revised against simulated conditions.",
+  "lengths": [
+    "half-day",
+    "full-day",
+    "two-day"
+  ],
+  "activityTypes": [
+    "water",
+    "land"
+  ],
+  "maxPartySize": 12,
+  "baseIdr": 300000,
+  "provenance": {
+    "ownerBusinessId": "samudra-tours",
+    "sourceType": "demo-fixture",
+    "sourceUrl": null,
+    "version": "demo-contract-v1",
+    "updatedAt": "2026-12-27T00:00:00Z",
+    "validUntil": null,
+    "dataStatus": "synthetic",
+    "managedBy": "pangandaran_hub",
+    "verifiedByBusiness": false
+  }
+}

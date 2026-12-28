@@ -1,0 +1,26 @@
+{
+  "id": "pesisir-karya",
+  "name": "Pesisir Karya UMKM Collective",
+  "type": "umkm",
+  "description": "A fictional collective of Pangandaran snack and craft producers for the Pangandaran Hub demonstration.",
+  "origin": "http://127.0.0.1:8093",
+  "fictionalDemo": true,
+  "notice": "Fictional collective, producers, products, prices, stock and reservations. No payment is taken.",
+  "commission": {
+    "ratePct": 3,
+    "fixedIdr": 0,
+    "basis": "selected-line-gross",
+    "simulated": true
+  },
+  "provenance": {
+    "ownerBusinessId": "pesisir-karya",
+    "sourceType": "demo-fixture",
+    "sourceUrl": null,
+    "version": "demo-contract-v1",
+    "updatedAt": "2026-12-27T00:00:00Z",
+    "validUntil": null,
+    "dataStatus": "synthetic",
+    "managedBy": "pangandaran_hub",
+    "verifiedByBusiness": false
+  }
+}

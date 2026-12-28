@@ -1,0 +1,22 @@
+{
+  "businessId": "teras-laut",
+  "offerId": "family-courtyard",
+  "relativeDays": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "quantity": 2,
+  "provenance": {
+    "ownerBusinessId": "teras-laut",
+    "sourceType": "demo-fixture",
+    "sourceUrl": null,
+    "version": "demo-contract-v1",
+    "updatedAt": "2026-12-27T00:00:00Z",
+    "validUntil": null,
+    "dataStatus": "synthetic",
+    "managedBy": "pangandaran_hub",
+    "verifiedByBusiness": false
+  }
+}

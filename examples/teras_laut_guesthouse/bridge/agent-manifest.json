@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "teras_laut_guesthouse"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

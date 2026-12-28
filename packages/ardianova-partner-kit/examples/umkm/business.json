@@ -1,0 +1,20 @@
+{
+  "id": "pesisir-karya",
+  "name": "Pesisir Karya UMKM Collective",
+  "type": "umkm",
+  "description": "Fictional collective of local snack and craft producers.",
+  "origin": "https://pesisir-karya.example",
+  "fictionalDemo": true,
+  "notice": "Fictional business and synthetic data for demonstration. No payment is taken.",
+  "provenance": {
+    "ownerBusinessId": "pesisir-karya",
+    "sourceType": "demo-fixture",
+    "sourceUrl": null,
+    "version": "demo-contract-v1",
+    "updatedAt": "2026-12-27T00:00:00Z",
+    "validUntil": null,
+    "dataStatus": "synthetic",
+    "managedBy": "pangandaran_hub",
+    "verifiedByBusiness": false
+  }
+}

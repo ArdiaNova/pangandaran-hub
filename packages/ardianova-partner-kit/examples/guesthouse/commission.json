@@ -1,0 +1,18 @@
+{
+  "businessId": "teras-laut",
+  "ratePct": 5,
+  "fixedIdr": 0,
+  "basis": "selected-line-gross",
+  "simulated": true,
+  "provenance": {
+    "ownerBusinessId": "teras-laut",
+    "sourceType": "demo-fixture",
+    "sourceUrl": null,
+    "version": "demo-contract-v1",
+    "updatedAt": "2026-12-27T00:00:00Z",
+    "validUntil": null,
+    "dataStatus": "synthetic",
+    "managedBy": "pangandaran_hub",
+    "verifiedByBusiness": false
+  }
+}

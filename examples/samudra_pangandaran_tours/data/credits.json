@@ -1,0 +1,68 @@
+{
+  "note": "Photos from Wikimedia Commons, resized. Each is free to reuse under the licence shown, with credit.",
+  "credits": {
+    "hero": {
+      "file": "img/hero.jpg",
+      "title": "Pantai Pangandaran.jpg",
+      "author": "Hahnsaja",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Pantai_Pangandaran.jpg",
+      "bytes": 572815
+    },
+    "pantai-timur": {
+      "file": "img/pantai-timur.jpg",
+      "title": "Pangandaran beach.jpg",
+      "author": "Kondephy",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Pangandaran_beach.jpg",
+      "bytes": 317582
+    },
+    "pantai-barat": {
+      "file": "img/pantai-barat.jpg",
+      "title": "Sunset over Pangandaran West Beach 2026.jpg",
+      "author": "AkudimanaQQQQ",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sunset_over_Pangandaran_West_Beach_2026.jpg",
+      "bytes": 53942
+    },
+    "cagar-alam": {
+      "file": "img/cagar-alam.jpg",
+      "title": "Bentang pepohonan hutan di Cagar Alam Pananjung, Kab. Pangandaran Jawa Barat.jpg",
+      "author": "Ibenk Kusyanto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Bentang_pepohonan_hutan_di_Cagar_Alam_Pananjung,_Kab._Pangandaran_Jawa_Barat.jpg",
+      "bytes": 610707
+    },
+    "green-canyon": {
+      "file": "img/green-canyon.jpg",
+      "title": "Cukang Taneuh (Green Canyon Indonesia) 01.jpg",
+      "author": "Ocyid X",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Cukang_Taneuh_(Green_Canyon_Indonesia)_01.jpg",
+      "bytes": 377559
+    },
+    "citumang": {
+      "file": "img/citumang.jpg",
+      "title": "Indonesie 2013-05-25 Citumang.JPG",
+      "author": "M.M. Minderhoud (Michiel1972)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Indonesie_2013-05-25_Citumang.JPG",
+      "bytes": 515816
+    },
+    "batu-karas": {
+      "file": "img/batu-karas.jpg",
+      "title": "Sunrise Batu karas Pangandaran.jpg",
+      "author": "Ridwanad",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sunrise_Batu_karas_Pangandaran.jpg",
+      "bytes": 200987
+    }
+  }
+}

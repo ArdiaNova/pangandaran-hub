@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "samudra_pangandaran_tours",
+      "front_man": "itinerary_agent",
+      "aliases": [
+        "samudra_pangandaran_tours",
+        "itinerary_agent"
+      ],
+      "url": "samudra_pangandaran_tours"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

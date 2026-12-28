@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pangandaran_hub",
+      "front_man": "travel_concierge",
+      "aliases": [
+        "pangandaran_hub",
+        "travel_concierge"
+      ],
+      "url": "pangandaran_hub"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

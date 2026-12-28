@@ -1,0 +1,45 @@
+{
+  "quoteId": "gift-demo-1",
+  "businessId": "pesisir-karya",
+  "items": [
+    {
+      "offerId": "banana-chips",
+      "label": "Banana Chips Family Pack",
+      "qty": 1,
+      "unitIdr": 65000,
+      "totalIdr": 65000
+    },
+    {
+      "offerId": "coconut-cookies",
+      "label": "Coconut Sugar Cookies",
+      "qty": 2,
+      "unitIdr": 55000,
+      "totalIdr": 110000
+    },
+    {
+      "offerId": "woven-pouch",
+      "label": "Small Woven Keepsake Pouch",
+      "qty": 1,
+      "unitIdr": 70000,
+      "totalIdr": 70000
+    }
+  ],
+  "subtotalIdr": 245000,
+  "totalIdr": 245000,
+  "currency": "IDR",
+  "assumptions": [
+    "Ingredient lists are synthetic and may be incomplete.",
+    "Pickup at fictional Pantai Barat Cooperative Counter."
+  ],
+  "provenance": {
+    "ownerBusinessId": "pesisir-karya",
+    "sourceType": "demo-fixture",
+    "sourceUrl": null,
+    "version": "demo-contract-v1",
+    "updatedAt": "2026-12-27T00:00:00Z",
+    "validUntil": null,
+    "dataStatus": "synthetic",
+    "managedBy": "pangandaran_hub",
+    "verifiedByBusiness": false
+  }
+}

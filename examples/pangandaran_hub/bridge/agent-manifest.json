@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "pangandaran_hub"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ArdiaNova Beach Tour</title>
+    <meta name="description" content="Plan a coastal tour in Pangandaran, West Java, Indonesia, with a safety check and an itemized price.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="#top">ArdiaNova Beach Tour</a>
+        <nav aria-label="Main">
+          <a href="#assistant">Plan a tour</a>
+          <a href="#spots-heading">Spots</a>
+          <a href="#prices-heading">Prices</a>
+          <a href="policies.html">Policies</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="hero-inner">
+        <p class="eyebrow">Pangandaran, West Java, Indonesia</p>
+        <h1 id="hero-heading">ArdiaNova Beach Tour</h1>
+        <p class="lead">Sunrise on the east beach, a riverboat through the Green Canyon, sunset on the west beach. Tell three assistants what you want and get a route, a safety check and a price in minutes.</p>
+        <p class="actions">
+          <a class="button" href="#assistant">Plan my tour</a>
+          <a class="button ghost" href="#spots-heading">See the spots</a>
+        </p>
+        <ul class="facts" aria-label="At a glance">
+          <li><strong>6</strong> spots</li>
+          <li><strong>3</strong> assistants</li>
+          <li><strong>24-hour</strong> WIB times</li>
+          <li><strong>No</strong> payment taken</li>
+        </ul>
+      </div>
+    </section>
+
+    <main>
+      <p class="notice" id="notice-booking">No payment is taken. Bookings are simulated.</p>
+      <p class="notice" id="notice-privacy">Your messages, and the page data the assistants read, go to the model provider you choose in Settings.</p>
+
+      <section aria-labelledby="how-heading">
+        <h2 id="how-heading">How it works</h2>
+        <ol class="steps">
+          <li class="card"><span class="step-no">1</span><h3>Itinerary</h3><p>Orders the spots for the least driving, inside opening hours, with sunrise first and sunset last when you ask.</p></li>
+          <li class="card"><span class="step-no">2</span><h3>Safety Check</h3><p>Reads tide, surf, rain and wind for your date and swaps a risky water activity for a safe land one, with the reason.</p></li>
+          <li class="card"><span class="step-no">3</span><h3>Pricing</h3><p>Itemizes boat, tickets, guide and transport in rupiah, flags anything over your budget and suggests a cheaper option.</p></li>
+        </ol>
+      </section>
+
+      <section id="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Plan your tour</h2>
+        <p>Pick a quick prompt or describe your day. Tide, weather and surf data are simulated.</p>
+        <p id="assistant-status" role="status">Connecting the assistant. If this message stays, the assistant is unavailable. You can still browse the spots and prices below.</p>
+        <p id="provider-notice" class="notice" role="alert" hidden></p>
+        <div class="assistant-bar">
+          <button type="button" id="settings-button">Settings</button>
+        </div>
+        <div id="chips" class="chips" role="group" aria-label="Quick try prompts"></div>
+        <div id="trace" class="trace"></div>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div data-ns-slot="agents" hidden></div>
+          <details class="runtime-settings" hidden>
+            <summary>Runtime provider setup</summary>
+            <div data-ns-slot="settings"></div>
+          </details>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="spots-heading">
+        <h2 id="spots-heading">The six spots</h2>
+        <div class="grid" id="spots"></div>
+      </section>
+      <section aria-labelledby="prices-heading">
+        <h2 id="prices-heading">Prices</h2>
+        <div id="prices"></div>
+      </section>
+      <section aria-labelledby="credits-heading">
+        <h2 id="credits-heading">Photo credits</h2>
+        <p class="muted">Photos are from Wikimedia Commons, resized, and used under the licences shown.</p>
+        <ul id="credits" class="credits"></ul>
+      </section>
+    </main>
+    <footer>
+      <p><a href="policies.html">Policies</a> · ArdiaNova Beach Tour is a demo. Bookings and conditions are simulated.</p>
+    </footer>
+  </body>
+</html>

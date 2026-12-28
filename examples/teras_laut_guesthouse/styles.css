@@ -1,0 +1,33 @@
+:root { --ink:#102421; --bg:#f6f0e3; --paper:#fffaf0; --teal:#176b67; --teal-dark:#0d4b48; --sand:#d39a4a; --muted:#52635f; --line:#a9b7ae; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; overflow-x:hidden; color:var(--ink); background:var(--bg); font:16px/1.55 system-ui,sans-serif; }
+a { color:var(--teal-dark); }
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible { outline:3px solid var(--sand); outline-offset:3px; }
+.site-header { position:sticky; top:0; z-index:4; display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 1rem; padding:.7rem max(1rem,calc((100% - 64rem)/2)); background:rgba(255,250,240,.95); border-bottom:1px solid var(--line); }
+.brand { font-size:1.25rem; font-weight:800; text-decoration:none; }
+nav { display:flex; gap:1rem; }
+nav a { text-decoration:none; }
+.hero { min-height:31rem; display:grid; align-items:end; background:linear-gradient(0deg,rgba(16,36,33,.92),rgba(16,36,33,.2)),url("img/pangandaran-coast.jpg") center/cover; color:white; }
+.hero>div { width:min(64rem,100%); margin:auto; padding:4rem 1rem 3rem; }
+.hero h1 { max-width:42rem; margin:.3rem 0 1rem; font:800 clamp(2.2rem,8vw,4.8rem)/1.05 Georgia,serif; }
+.hero p:not(.eyebrow) { max-width:38rem; font-size:1.15rem; }
+.eyebrow { text-transform:uppercase; letter-spacing:.14em; color:#ffe1a8; }
+.button { display:inline-block; padding:.7rem 1rem; border-radius:.5rem; background:var(--sand); color:var(--ink); text-decoration:none; font-weight:750; }
+main,footer { width:min(64rem,100%); margin:auto; padding:1rem; }
+section { margin:2.5rem 0; scroll-margin-top:4rem; }
+h2 { font:750 2rem/1.15 Georgia,serif; color:var(--teal-dark); }
+.notice { padding:1rem; background:#fff4ce; border-left:.35rem solid var(--sand); border-radius:.4rem; }
+.rooms { display:grid; gap:1rem; grid-template-columns:1fr; }
+.room { padding:1.2rem; background:var(--paper); border:1px solid var(--line); border-radius:.8rem; box-shadow:0 .3rem 1rem rgba(16,36,33,.08); }
+.room h3 { margin:0; color:var(--teal-dark); }
+.room .price { font-size:1.15rem; font-weight:750; }
+.room dl { display:grid; grid-template-columns:auto 1fr; gap:.25rem 1rem; }
+.room dt { color:var(--muted); }
+.room dd { margin:0; }
+.assistant { padding:1rem; background:var(--paper); border:1px solid var(--line); border-radius:.8rem; }
+.model-settings { margin:.5rem 0; }
+#agent-app { --ns-font:system-ui,sans-serif; --ns-bg:var(--paper); --ns-fg:var(--ink); --ns-primary:var(--teal-dark); --ns-accent:var(--sand); --ns-border:var(--line); --ns-panelbg:#edf4ef; --ns-msgbg:#edf4ef; --ns-muted:var(--muted); --ns-user-bg:var(--teal-dark); --ns-user-fg:white; }
+#agent-app .ns-widget,#agent-app .ns-modal-card,#agent-app .ns-w-choice { background:var(--paper); color:var(--ink); }
+footer { margin-top:3rem; border-top:1px solid var(--line); color:var(--muted); }
+@media (min-width:42rem) { .rooms { grid-template-columns:repeat(3,1fr); } }

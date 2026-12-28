@@ -1,0 +1,38 @@
+{
+  "description": "Deterministic test vectors for the Outcome Ledger. Any implementation of the state machine should reproduce them.",
+  "states": ["proposed", "visitor_confirmed", "unknown", "committed", "declined", "reconciled"],
+  "paths": {
+    "proposed": [],
+    "visitor_confirmed": ["visitor_confirmed"],
+    "unknown": ["visitor_confirmed", "unknown"],
+    "committed": ["visitor_confirmed", "committed"],
+    "declined": ["declined"],
+    "reconciled": ["visitor_confirmed", "unknown", "reconciled"]
+  },
+  "legalTransitions": [
+    ["proposed", "visitor_confirmed"],
+    ["proposed", "declined"],
+    ["visitor_confirmed", "committed"],
+    ["visitor_confirmed", "unknown"],
+    ["unknown", "reconciled"],
+    ["unknown", "declined"]
+  ],
+  "scenarios": [
+    {
+      "name": "normal commit",
+      "request": { "requestId": "vec-normal-1", "idempotencyKey": "vector-key-normal-1", "simulateTimeoutAfterCommit": false },
+      "expect": { "ledgerStatus": "committed", "orders": 1, "attemptCount": 1, "created": true }
+    },
+    {
+      "name": "reply lost after the order is saved",
+      "request": { "requestId": "vec-lost-1", "idempotencyKey": "vector-key-lost-1", "simulateTimeoutAfterCommit": true },
+      "expect": { "reserveThrows": "UnknownOutcomeError", "ledgerStatus": "unknown", "orders": 1, "attemptCount": 1, "retryOfWriteRefused": true, "statusReadFound": true }
+    },
+    {
+      "name": "same idempotency key under a new request id",
+      "request": { "requestId": "vec-dup-1", "idempotencyKey": "vector-key-dup-1", "simulateTimeoutAfterCommit": false },
+      "second": { "requestId": "vec-dup-2" },
+      "expect": { "orders": 1, "secondCreated": false, "sameReference": true }
+    }
+  ]
+}

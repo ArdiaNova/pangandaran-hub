@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "pesisir_karya_umkm",
+  "front_man": "gift_advisor",
+  "available": false,
+  "reason": "Static browser bundle."
+}

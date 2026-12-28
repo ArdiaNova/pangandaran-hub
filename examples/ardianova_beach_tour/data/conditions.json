@@ -1,0 +1,111 @@
+{
+  "note": "Simulated data for demo only. Not for real safety decisions.",
+  "rules": {
+    "highTideLevelM": 2,
+    "maxSurfHeightM": 1.8,
+    "maxRainChancePct": 60,
+    "maxWindKmh": 35
+  },
+  "readings": [
+    {
+      "relativeDay": 1,
+      "slot": "05:00-12:00",
+      "tideLevelM": 1.1,
+      "tideState": "rising",
+      "surfHeightM": 0.9,
+      "rainChancePct": 10,
+      "windKmh": 12,
+      "summary": "Calm and sunny morning"
+    },
+    {
+      "relativeDay": 1,
+      "slot": "12:00-19:00",
+      "tideLevelM": 1.5,
+      "tideState": "high",
+      "surfHeightM": 1,
+      "rainChancePct": 15,
+      "windKmh": 14,
+      "summary": "Clear afternoon"
+    },
+    {
+      "relativeDay": 2,
+      "slot": "05:00-12:00",
+      "tideLevelM": 2.3,
+      "tideState": "high",
+      "surfHeightM": 1.2,
+      "rainChancePct": 20,
+      "windKmh": 14,
+      "summary": "High tide in the morning"
+    },
+    {
+      "relativeDay": 2,
+      "slot": "12:00-19:00",
+      "tideLevelM": 1.2,
+      "tideState": "falling",
+      "surfHeightM": 1.1,
+      "rainChancePct": 20,
+      "windKmh": 15,
+      "summary": "Tide falling, mostly clear"
+    },
+    {
+      "relativeDay": 3,
+      "slot": "05:00-12:00",
+      "tideLevelM": 1,
+      "tideState": "low",
+      "surfHeightM": 0.8,
+      "rainChancePct": 10,
+      "windKmh": 10,
+      "summary": "Calm morning"
+    },
+    {
+      "relativeDay": 3,
+      "slot": "12:00-19:00",
+      "tideLevelM": 1.4,
+      "tideState": "rising",
+      "surfHeightM": 1,
+      "rainChancePct": 15,
+      "windKmh": 12,
+      "summary": "Clear evening, good sunset"
+    },
+    {
+      "relativeDay": 4,
+      "slot": "05:00-12:00",
+      "tideLevelM": 1.3,
+      "tideState": "rising",
+      "surfHeightM": 2.4,
+      "rainChancePct": 25,
+      "windKmh": 22,
+      "summary": "Rough surf"
+    },
+    {
+      "relativeDay": 4,
+      "slot": "12:00-19:00",
+      "tideLevelM": 1.6,
+      "tideState": "high",
+      "surfHeightM": 2.2,
+      "rainChancePct": 25,
+      "windKmh": 24,
+      "summary": "Rough surf, strong swell"
+    },
+    {
+      "relativeDay": 5,
+      "slot": "05:00-12:00",
+      "tideLevelM": 1.2,
+      "tideState": "rising",
+      "surfHeightM": 1.3,
+      "rainChancePct": 80,
+      "windKmh": 28,
+      "summary": "Heavy rain"
+    },
+    {
+      "relativeDay": 5,
+      "slot": "12:00-19:00",
+      "tideLevelM": 1.4,
+      "tideState": "rising",
+      "surfHeightM": 1.2,
+      "rainChancePct": 75,
+      "windKmh": 26,
+      "summary": "Rain showers"
+    }
+  ]
+}

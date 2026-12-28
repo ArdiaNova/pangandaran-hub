@@ -1,0 +1,36 @@
+{
+  "id": "spiced-fish",
+  "businessId": "pesisir-karya",
+  "producerId": "laut-rasa",
+  "name": "Spiced Dried Fish Pack",
+  "category": "snack",
+  "description": "Fictional snack from a demo producer.",
+  "priceIdr": 85000,
+  "stock": 10,
+  "ingredients": [
+    "fish",
+    "chili",
+    "salt"
+  ],
+  "listedAllergens": [
+    "fish"
+  ],
+  "shelfLifeDays": 21,
+  "fragile": false,
+  "luggageSize": "small",
+  "pickupLocationIds": [
+    "pantai-barat-coop-counter"
+  ],
+  "image": "img/spiced-fish.jpg",
+  "provenance": {
+    "ownerBusinessId": "pesisir-karya",
+    "sourceType": "demo-fixture",
+    "sourceUrl": null,
+    "version": "demo-contract-v1",
+    "updatedAt": "2026-12-27T00:00:00Z",
+    "validUntil": null,
+    "dataStatus": "synthetic",
+    "managedBy": "pangandaran_hub",
+    "verifiedByBusiness": false
+  }
+}

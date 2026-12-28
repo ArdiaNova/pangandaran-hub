@@ -1,0 +1,69 @@
+{
+  "note": "Prices in IDR. USD values are approximate estimates.",
+  "usdRate": 16000,
+  "boatRental": {
+    "label": "Boat rental",
+    "unitIdr": 350000,
+    "per": "boat",
+    "capacity": 6,
+    "activityIds": [
+      "canyon-riverboat"
+    ]
+  },
+  "parkTickets": [
+    {
+      "label": "Cagar Alam entrance ticket",
+      "activityIds": [
+        "cagar-walk",
+        "cagar-caves"
+      ],
+      "unitIdr": 25000,
+      "per": "person"
+    },
+    {
+      "label": "Green Canyon entrance ticket",
+      "activityIds": [
+        "canyon-riverboat",
+        "canyon-viewpoint"
+      ],
+      "unitIdr": 20000,
+      "per": "person"
+    },
+    {
+      "label": "Citumang entrance ticket",
+      "activityIds": [
+        "citumang-rafting",
+        "citumang-walk"
+      ],
+      "unitIdr": 30000,
+      "per": "person"
+    }
+  ],
+  "guideFee": {
+    "label": "Local guide",
+    "unitIdr": 300000,
+    "per": "day"
+  },
+  "transport": [
+    {
+      "id": "none",
+      "label": "No transport",
+      "unitIdr": 0,
+      "per": "day"
+    },
+    {
+      "id": "scooter",
+      "label": "Scooter rental",
+      "unitIdr": 100000,
+      "per": "scooter per day",
+      "capacity": 2
+    },
+    {
+      "id": "car",
+      "label": "Car charter with driver",
+      "unitIdr": 750000,
+      "per": "day",
+      "capacity": 6
+    }
+  ]
+}

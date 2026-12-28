@@ -1,0 +1,26 @@
+{
+  "pickups": [
+    {
+      "id": "pantai-barat-coop-counter",
+      "name": "Pantai Barat Cooperative Counter",
+      "description": "Fictional pickup point for the demo.",
+      "nearSpotIds": [
+        "pantai-barat",
+        "cagar-alam"
+      ],
+      "opens": "09:00",
+      "closes": "18:30",
+      "pickupDurationMin": 10,
+      "availableRelativeDays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "fictionalDemo": true
+    }
+  ]
+}

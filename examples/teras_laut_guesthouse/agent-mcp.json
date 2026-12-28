@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "teras_laut_guesthouse",
+  "front_man": "stay_advisor",
+  "available": false,
+  "reason": "Static browser bundle."
+}

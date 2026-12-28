@@ -1,0 +1,38 @@
+{
+  "quoteId": "tour-demo-1",
+  "businessId": "samudra-tours",
+  "items": [
+    {
+      "offerId": "cagar-ticket",
+      "label": "Cagar Alam entrance tickets",
+      "qty": 4,
+      "unitIdr": 25000,
+      "totalIdr": 100000
+    },
+    {
+      "offerId": "guide",
+      "label": "Local guide",
+      "qty": 1,
+      "unitIdr": 300000,
+      "totalIdr": 300000
+    }
+  ],
+  "subtotalIdr": 400000,
+  "totalIdr": 400000,
+  "currency": "IDR",
+  "assumptions": [
+    "Water activity replaced because of simulated high tide.",
+    "No transport selected."
+  ],
+  "provenance": {
+    "ownerBusinessId": "samudra-tours",
+    "sourceType": "demo-fixture",
+    "sourceUrl": null,
+    "version": "demo-contract-v1",
+    "updatedAt": "2026-12-27T00:00:00Z",
+    "validUntil": null,
+    "dataStatus": "synthetic",
+    "managedBy": "pangandaran_hub",
+    "verifiedByBusiness": false
+  }
+}

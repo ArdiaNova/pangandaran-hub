@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pangandaran-hub.example/schemas/product.schema.json",
+  "title": "UMKM product",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "businessId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "producerId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "priceIdr": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "stock": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "ingredients": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "minItems": 0,
+      "maxItems": 50
+    },
+    "listedAllergens": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "minItems": 0,
+      "maxItems": 20
+    },
+    "shelfLifeDays": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3650
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fragile": {
+      "type": "boolean"
+    },
+    "luggageSize": {
+      "type": "string",
+      "enum": [
+        "small",
+        "medium",
+        "large"
+      ]
+    },
+    "pickupLocationIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "image": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 250
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "ownerBusinessId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": [
+            "demo-fixture",
+            "business-network",
+            "managed",
+            "csv",
+            "api",
+            "database"
+          ]
+        },
+        "sourceUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "validUntil": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dataStatus": {
+          "type": "string",
+          "enum": [
+            "synthetic",
+            "live",
+            "stale"
+          ]
+        },
+        "managedBy": {
+          "type": "string",
+          "enum": [
+            "business",
+            "pangandaran_hub"
+          ]
+        },
+        "verifiedByBusiness": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "ownerBusinessId",
+        "sourceType",
+        "sourceUrl",
+        "version",
+        "updatedAt",
+        "validUntil",
+        "dataStatus",
+        "managedBy",
+        "verifiedByBusiness"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "businessId",
+    "producerId",
+    "name",
+    "category",
+    "description",
+    "priceIdr",
+    "stock",
+    "ingredients",
+    "listedAllergens",
+    "shelfLifeDays",
+    "fragile",
+    "luggageSize",
+    "pickupLocationIds",
+    "image",
+    "provenance"
+  ],
+  "additionalProperties": false
+}

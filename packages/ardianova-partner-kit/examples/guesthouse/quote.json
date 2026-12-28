@@ -1,0 +1,31 @@
+{
+  "quoteId": "stay-demo-1",
+  "businessId": "teras-laut",
+  "items": [
+    {
+      "offerId": "family-courtyard",
+      "label": "Family Courtyard Room, 2 nights",
+      "qty": 2,
+      "unitIdr": 425000,
+      "totalIdr": 850000
+    }
+  ],
+  "subtotalIdr": 850000,
+  "totalIdr": 850000,
+  "currency": "IDR",
+  "assumptions": [
+    "One room for four guests.",
+    "Synthetic availability."
+  ],
+  "provenance": {
+    "ownerBusinessId": "teras-laut",
+    "sourceType": "demo-fixture",
+    "sourceUrl": null,
+    "version": "demo-contract-v1",
+    "updatedAt": "2026-12-27T00:00:00Z",
+    "validUntil": null,
+    "dataStatus": "synthetic",
+    "managedBy": "pangandaran_hub",
+    "verifiedByBusiness": false
+  }
+}

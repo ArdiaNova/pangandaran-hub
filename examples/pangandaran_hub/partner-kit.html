@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Partner Kit — Pangandaran Hub</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"></head><body><header class="site-header"><div class="bar"><a class="brand" href="index.html">Pangandaran Hub</a></div></header><main>
+<h1>Partner Kit for local businesses</h1>
+<p class="notice"><strong>Fictional demonstration.</strong> The kit is open source (Apache-2.0) and lives in this repository at <code>packages/ardianova-partner-kit</code>. It sends no data anywhere. All included records are synthetic.</p>
+<h2>What it contains</h2>
+<p>JSON Schemas for provenance, business, accommodation, tour, product, availability, quote, commission, reservation and receipt. A dependency-free validator rejects extra fields and unsafe keys, and a freshness check excludes stale records from current availability.</p>
+<h2>Four ways to join</h2>
+<ol>
+<li><strong>Business-owned network (preferred).</strong> You host your own site, data and actions. Pangandaran Hub asks for your named network only after the visitor approves.</li>
+<li><strong>Pangandaran Hub-managed bundle.</strong> For a business with no technical staff. It is labelled as managed, and you keep export, correction and deletion rights.</li>
+<li><strong>CSV or JSON import.</strong> Your files are converted to the schemas and validated first. JSON works today. CSV is planned.</li>
+<li><strong>Authorized connector.</strong> A server-side adapter reads your booking system with your permission. Credentials never reach browser code or published files.</li>
+</ol>
+<h2>Check your records</h2>
+<pre><code>cd packages/ardianova-partner-kit
+npm test
+node src/validate.mjs schemas/product.schema.json examples/umkm/banana-chips.json</code></pre>
+<h2>Fees</h2>
+<p>Planning is free for travelers. Commission is disclosed, calculated after ranking, and never changes the order.</p>
+<p><a href="index.html#businesses">Back to Pangandaran Hub</a></p></main></body></html>

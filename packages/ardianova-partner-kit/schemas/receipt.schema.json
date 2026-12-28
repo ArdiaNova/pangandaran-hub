@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pangandaran-hub.example/schemas/receipt.schema.json",
+  "title": "Public transaction receipt",
+  "type": "object",
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "idempotencyKeyHash": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "businessOrigin": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 500
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "committed",
+        "declined",
+        "unknown",
+        "reconciled"
+      ]
+    },
+    "reference": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "amountIdr": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reconciledAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "requestId",
+    "idempotencyKeyHash",
+    "businessOrigin",
+    "status",
+    "reference",
+    "amountIdr",
+    "createdAt",
+    "reconciledAt"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,23 @@
+{
+  "businessId": "pesisir-karya",
+  "offerId": "pantai-barat-coop-counter",
+  "relativeDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "quantity": 50,
+  "provenance": {
+    "ownerBusinessId": "pesisir-karya",
+    "sourceType": "demo-fixture",
+    "sourceUrl": null,
+    "version": "demo-contract-v1",
+    "updatedAt": "2026-12-27T00:00:00Z",
+    "validUntil": null,
+    "dataStatus": "synthetic",
+    "managedBy": "pangandaran_hub",
+    "verifiedByBusiness": false
+  }
+}

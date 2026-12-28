@@ -1,0 +1,34 @@
+{
+  "id": "banana-chips",
+  "businessId": "pesisir-karya",
+  "producerId": "pesisir-rasa",
+  "name": "Banana Chips Family Pack",
+  "category": "snack",
+  "description": "Fictional snack from a demo producer.",
+  "priceIdr": 65000,
+  "stock": 12,
+  "ingredients": [
+    "banana",
+    "coconut oil",
+    "sugar"
+  ],
+  "listedAllergens": [],
+  "shelfLifeDays": 30,
+  "fragile": false,
+  "luggageSize": "small",
+  "pickupLocationIds": [
+    "pantai-barat-coop-counter"
+  ],
+  "image": "img/banana-chips.jpg",
+  "provenance": {
+    "ownerBusinessId": "pesisir-karya",
+    "sourceType": "demo-fixture",
+    "sourceUrl": null,
+    "version": "demo-contract-v1",
+    "updatedAt": "2026-12-27T00:00:00Z",
+    "validUntil": null,
+    "dataStatus": "synthetic",
+    "managedBy": "pangandaran_hub",
+    "verifiedByBusiness": false
+  }
+}

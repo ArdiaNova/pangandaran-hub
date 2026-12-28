@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pangandaran-hub.example/schemas/reservation.schema.json",
+  "title": "Reservation state",
+  "type": "object",
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "idempotencyKeyHash": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "businessId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "visitor_confirmed",
+        "committed",
+        "declined",
+        "unknown",
+        "reconciled"
+      ]
+    },
+    "amountIdr": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "reference": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "requestId",
+    "idempotencyKeyHash",
+    "businessId",
+    "status",
+    "amountIdr",
+    "reference",
+    "createdAt",
+    "updatedAt"
+  ],
+  "additionalProperties": false
+}

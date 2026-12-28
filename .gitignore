@@ -12,3 +12,6 @@ venv.bak/
 
 # Deployment artifacts
 marrow-point-deploy/
+
+# Node dependencies
+node_modules/

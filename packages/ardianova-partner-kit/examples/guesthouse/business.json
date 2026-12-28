@@ -1,0 +1,20 @@
+{
+  "id": "teras-laut",
+  "name": "Teras Laut Guesthouse",
+  "type": "accommodation",
+  "description": "Fictional Pangandaran guesthouse for the Pangandaran Hub demo.",
+  "origin": "https://teras-laut.example",
+  "fictionalDemo": true,
+  "notice": "Fictional business and synthetic data for demonstration. No payment is taken.",
+  "provenance": {
+    "ownerBusinessId": "teras-laut",
+    "sourceType": "demo-fixture",
+    "sourceUrl": null,
+    "version": "demo-contract-v1",
+    "updatedAt": "2026-12-27T00:00:00Z",
+    "validUntil": null,
+    "dataStatus": "synthetic",
+    "managedBy": "pangandaran_hub",
+    "verifiedByBusiness": false
+  }
+}

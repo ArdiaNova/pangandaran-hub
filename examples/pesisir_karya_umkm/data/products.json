@@ -1,0 +1,206 @@
+{
+  "products": [
+    {
+      "id": "banana-chips",
+      "name": "Banana Chips Family Pack",
+      "producer": "Pesisir Rasa Demo Producer",
+      "category": "snack",
+      "description": "Fictional crisp banana snack pack.",
+      "priceIdr": 65000,
+      "stock": 1,
+      "ingredients": [
+        "banana",
+        "coconut oil",
+        "sugar"
+      ],
+      "listedAllergens": [],
+      "shelfLifeDays": 30,
+      "fragile": false,
+      "luggageSize": "small",
+      "businessId": "pesisir-karya",
+      "pickupLocationIds": [
+        "pantai-barat-coop-counter"
+      ],
+      "image": null,
+      "provenance": {
+        "ownerBusinessId": "pesisir-karya",
+        "sourceType": "demo-fixture",
+        "sourceUrl": null,
+        "version": "demo-contract-v1",
+        "updatedAt": "2026-12-27T00:00:00Z",
+        "validUntil": null,
+        "dataStatus": "synthetic",
+        "managedBy": "pangandaran_hub",
+        "verifiedByBusiness": false
+      }
+    },
+    {
+      "id": "coconut-cookies",
+      "name": "Coconut Sugar Cookies",
+      "producer": "Dapur Pesisir Demo Producer",
+      "category": "snack",
+      "description": "Fictional cookies sweetened with coconut sugar.",
+      "priceIdr": 55000,
+      "stock": 2,
+      "ingredients": [
+        "wheat flour",
+        "coconut sugar",
+        "butter"
+      ],
+      "listedAllergens": [
+        "wheat",
+        "milk"
+      ],
+      "shelfLifeDays": 14,
+      "fragile": false,
+      "luggageSize": "small",
+      "businessId": "pesisir-karya",
+      "pickupLocationIds": [
+        "pantai-barat-coop-counter"
+      ],
+      "image": null,
+      "provenance": {
+        "ownerBusinessId": "pesisir-karya",
+        "sourceType": "demo-fixture",
+        "sourceUrl": null,
+        "version": "demo-contract-v1",
+        "updatedAt": "2026-12-27T00:00:00Z",
+        "validUntil": null,
+        "dataStatus": "synthetic",
+        "managedBy": "pangandaran_hub",
+        "verifiedByBusiness": false
+      }
+    },
+    {
+      "id": "woven-pouch",
+      "name": "Small Woven Keepsake Pouch",
+      "producer": "Anyam Sagara Demo Producer",
+      "category": "craft",
+      "description": "Fictional small woven pouch.",
+      "priceIdr": 70000,
+      "stock": 1,
+      "ingredients": [],
+      "listedAllergens": [],
+      "shelfLifeDays": null,
+      "fragile": false,
+      "luggageSize": "small",
+      "businessId": "pesisir-karya",
+      "pickupLocationIds": [
+        "pantai-barat-coop-counter"
+      ],
+      "image": null,
+      "provenance": {
+        "ownerBusinessId": "pesisir-karya",
+        "sourceType": "demo-fixture",
+        "sourceUrl": null,
+        "version": "demo-contract-v1",
+        "updatedAt": "2026-12-27T00:00:00Z",
+        "validUntil": null,
+        "dataStatus": "synthetic",
+        "managedBy": "pangandaran_hub",
+        "verifiedByBusiness": false
+      }
+    },
+    {
+      "id": "spiced-fish",
+      "name": "Spiced Dried Fish Pack",
+      "producer": "Laut Rasa Demo Producer",
+      "category": "snack",
+      "description": "Fictional dried fish product; unavailable in the fixed demo.",
+      "priceIdr": 85000,
+      "stock": 0,
+      "ingredients": [
+        "fish",
+        "chili",
+        "salt"
+      ],
+      "listedAllergens": [
+        "fish"
+      ],
+      "shelfLifeDays": 21,
+      "fragile": false,
+      "luggageSize": "small",
+      "businessId": "pesisir-karya",
+      "pickupLocationIds": [
+        "pantai-barat-coop-counter"
+      ],
+      "image": null,
+      "provenance": {
+        "ownerBusinessId": "pesisir-karya",
+        "sourceType": "demo-fixture",
+        "sourceUrl": null,
+        "version": "demo-contract-v1",
+        "updatedAt": "2026-12-27T00:00:00Z",
+        "validUntil": null,
+        "dataStatus": "synthetic",
+        "managedBy": "pangandaran_hub",
+        "verifiedByBusiness": false
+      }
+    },
+    {
+      "id": "peanut-brittle",
+      "name": "Peanut Brittle",
+      "producer": "Dapur Pesisir Demo Producer",
+      "category": "snack",
+      "description": "Fictional peanut confection excluded by the fixed demo request.",
+      "priceIdr": 45000,
+      "stock": 14,
+      "ingredients": [
+        "peanut",
+        "sugar"
+      ],
+      "listedAllergens": [
+        "peanut"
+      ],
+      "shelfLifeDays": 30,
+      "fragile": true,
+      "luggageSize": "small",
+      "businessId": "pesisir-karya",
+      "pickupLocationIds": [
+        "pantai-barat-coop-counter"
+      ],
+      "image": null,
+      "provenance": {
+        "ownerBusinessId": "pesisir-karya",
+        "sourceType": "demo-fixture",
+        "sourceUrl": null,
+        "version": "demo-contract-v1",
+        "updatedAt": "2026-12-27T00:00:00Z",
+        "validUntil": null,
+        "dataStatus": "synthetic",
+        "managedBy": "pangandaran_hub",
+        "verifiedByBusiness": false
+      }
+    },
+    {
+      "id": "shell-frame",
+      "name": "Decorative Shell Frame",
+      "producer": "Karang Karya Demo Producer",
+      "category": "craft",
+      "description": "Fictional fragile keepsake excluded by the fixed demo request.",
+      "priceIdr": 120000,
+      "stock": 4,
+      "ingredients": [],
+      "listedAllergens": [],
+      "shelfLifeDays": null,
+      "fragile": true,
+      "luggageSize": "medium",
+      "businessId": "pesisir-karya",
+      "pickupLocationIds": [
+        "pantai-barat-coop-counter"
+      ],
+      "image": null,
+      "provenance": {
+        "ownerBusinessId": "pesisir-karya",
+        "sourceType": "demo-fixture",
+        "sourceUrl": null,
+        "version": "demo-contract-v1",
+        "updatedAt": "2026-12-27T00:00:00Z",
+        "validUntil": null,
+        "dataStatus": "synthetic",
+        "managedBy": "pangandaran_hub",
+        "verifiedByBusiness": false
+      }
+    }
+  ]
+}

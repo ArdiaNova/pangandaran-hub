@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "pesisir_karya_umkm"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

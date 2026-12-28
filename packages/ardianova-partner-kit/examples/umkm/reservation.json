@@ -1,0 +1,10 @@
+{
+  "requestId": "demo-request-1",
+  "idempotencyKeyHash": "sha256:demo-not-a-real-key",
+  "businessId": "pesisir-karya",
+  "status": "reconciled",
+  "amountIdr": 245000,
+  "reference": "DEMO-PK-12345",
+  "createdAt": "2026-12-27T10:00:00Z",
+  "updatedAt": "2026-12-27T10:00:05Z"
+}

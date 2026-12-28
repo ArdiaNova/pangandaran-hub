@@ -1,0 +1,2 @@
+export const DEMO_NOTICE="Fictional collective, producers, products, prices, stock and reservations. No payment is taken.";
+export function pesisirSource(dataset){return {businessId:"pesisir-karya",businessName:"Pesisir Karya UMKM Collective",dataset,fictionalDemo:true,notice:DEMO_NOTICE,provenance:{ownerBusinessId:"pesisir-karya",sourceType:"demo-fixture",sourceUrl:null,version:"demo-contract-v1",updatedAt:"2026-12-27T00:00:00Z",validUntil:null,dataStatus:"synthetic",managedBy:"pangandaran_hub",verifiedByBusiness:false}};}

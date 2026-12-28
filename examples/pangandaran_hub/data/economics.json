@@ -1,0 +1,9 @@
+{
+  "coordinationFeeIdr": 25000,
+  "weights": { "availability": 30, "budget": 25, "route": 20, "preferences": 15, "accessibility": 10 },
+  "commissions": [
+    { "businessId": "teras-laut", "ratePct": 5, "fixedIdr": 0, "basis": "selected-line-gross", "simulated": true },
+    { "businessId": "samudra-tours", "ratePct": 7, "fixedIdr": 0, "basis": "selected-line-gross", "simulated": true },
+    { "businessId": "pesisir-karya", "ratePct": 3, "fixedIdr": 0, "basis": "selected-line-gross", "simulated": true }
+  ]
+}

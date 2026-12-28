@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teras Laut Guesthouse — Synthetic Pangandaran Hub Demo</title>
+  <meta name="description" content="A fictional Pangandaran guesthouse peer for the Pangandaran Hub open local commerce demonstration.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="site-header"><a href="#top" class="brand">Teras Laut</a><nav><a href="#rooms-heading">Rooms</a><a href="#assistant-heading">Ask</a><a href="policies.html">Policies</a></nav></header>
+  <section class="hero" id="top">
+    <div><p class="eyebrow">Fictional stay · Pangandaran</p><h1>A quiet base for a full coastal day.</h1><p>Room facts and quotes remain with the guesthouse, while Pangandaran Hub can request them after the visitor agrees.</p><a class="button" href="#rooms-heading">View demo rooms</a></div>
+  </section>
+  <main>
+    <p class="notice"><strong>Synthetic demonstration:</strong> Teras Laut is fictional. Prices and availability are simulated. No payment or reservation is taken.</p>
+    <section aria-labelledby="rooms-heading"><h2 id="rooms-heading">Rooms</h2><div class="rooms" id="rooms"></div></section>
+    <section class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Teras Laut</h2>
+      <p>Ask about room capacity, accessibility, simulated availability and an indicative stay quote.</p>
+      <p id="assistant-status" role="status">Connecting the guesthouse assistant…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="agents" hidden></div>
+        <details class="model-settings"><summary>AI model settings</summary><div data-ns-slot="settings"></div></details>
+        <div data-ns-slot="chat"></div>
+      </div>
+    </section>
+    <section aria-labelledby="credits-heading"><h2 id="credits-heading">Photo credit</h2><ul id="credits"></ul></section>
+  </main>
+  <footer><p><a href="policies.html">Policies</a> · A fictional peer in the Pangandaran Hub demo.</p></footer>
+</body>
+</html>

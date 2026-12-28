@@ -1,0 +1,16 @@
+{
+  "brand": "Pesisir Karya UMKM Collective",
+  "networks": [{
+    "name": "pesisir_karya_umkm", "front_man": "gift_advisor", "hocon": "./pesisir_karya_umkm.network.json",
+    "description": "Recommend a synthetic local gift bundle that fits budget, product constraints and a Pangandaran itinerary, then safely reconcile a simulated pickup reservation.",
+    "tags": ["agentified-website", "synthetic-demo", "umkm", "local-commerce"],
+    "sample_queries": ["Recommend non-fragile gifts under Rp 300,000 with no listed peanuts and at least seven days of shelf life, for pickup along my itinerary."]
+  }],
+  "llm_router": { "base_url": "https://api.groq.com/openai/v1", "mock": false, "byok_router": "https://api.groq.com/openai/v1" },
+  "allowed_peers": [], "peer_policy": { "mode": "closed", "deny_origins": [], "note": "This peer calls no other sites." },
+  "agent_mcp": { "protocol": "nsdeploy-agent-mcp/v1", "network": "pesisir_karya_umkm", "front_man": "gift_advisor", "available": false, "reason": "Static browser bundle." },
+  "theme": { "primary": "#6f3d2a" },
+  "linking": { "protocol": "nsdeploy-link/v1", "exports": [{ "network": "pesisir_karya_umkm", "front_man": "gift_advisor", "aliases": ["pesisir_karya_umkm", "gift_advisor"], "url": "pesisir_karya_umkm" }], "imports": [], "link_updates": { "mode": "browser-local" } },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false },
+  "actions": { "version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html", "agentTools": ["get_products", "recommend_bundle", "quote_bundle", "reserve_pickup", "get_order_status"] }
+}

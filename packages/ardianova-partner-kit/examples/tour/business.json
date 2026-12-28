@@ -1,0 +1,20 @@
+{
+  "id": "samudra-tours",
+  "name": "Samudra Pangandaran Tours",
+  "type": "tour",
+  "description": "Fictional coastal tour operator using deterministic route and safety checks.",
+  "origin": "https://samudra-tours.example",
+  "fictionalDemo": true,
+  "notice": "Fictional business and synthetic data for demonstration. No payment is taken.",
+  "provenance": {
+    "ownerBusinessId": "samudra-tours",
+    "sourceType": "demo-fixture",
+    "sourceUrl": null,
+    "version": "demo-contract-v1",
+    "updatedAt": "2026-12-27T00:00:00Z",
+    "validUntil": null,
+    "dataStatus": "synthetic",
+    "managedBy": "pangandaran_hub",
+    "verifiedByBusiness": false
+  }
+}

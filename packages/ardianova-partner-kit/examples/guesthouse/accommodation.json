@@ -1,0 +1,29 @@
+{
+  "id": "family-courtyard",
+  "businessId": "teras-laut",
+  "name": "Family Courtyard Room",
+  "description": "Ground-floor fictional room for up to four guests.",
+  "capacity": 4,
+  "amenities": [
+    "air conditioning",
+    "private bathroom",
+    "breakfast"
+  ],
+  "accessibility": [
+    "ground floor",
+    "step-free entrance"
+  ],
+  "nightlyIdr": 425000,
+  "image": "img/family-courtyard.jpg",
+  "provenance": {
+    "ownerBusinessId": "teras-laut",
+    "sourceType": "demo-fixture",
+    "sourceUrl": null,
+    "version": "demo-contract-v1",
+    "updatedAt": "2026-12-27T00:00:00Z",
+    "validUntil": null,
+    "dataStatus": "synthetic",
+    "managedBy": "pangandaran_hub",
+    "verifiedByBusiness": false
+  }
+}

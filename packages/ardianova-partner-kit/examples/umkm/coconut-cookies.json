@@ -1,0 +1,37 @@
+{
+  "id": "coconut-cookies",
+  "businessId": "pesisir-karya",
+  "producerId": "dapur-pesisir",
+  "name": "Coconut Sugar Cookies",
+  "category": "snack",
+  "description": "Fictional snack from a demo producer.",
+  "priceIdr": 55000,
+  "stock": 20,
+  "ingredients": [
+    "wheat flour",
+    "coconut sugar",
+    "butter"
+  ],
+  "listedAllergens": [
+    "wheat",
+    "milk"
+  ],
+  "shelfLifeDays": 14,
+  "fragile": false,
+  "luggageSize": "small",
+  "pickupLocationIds": [
+    "pantai-barat-coop-counter"
+  ],
+  "image": "img/coconut-cookies.jpg",
+  "provenance": {
+    "ownerBusinessId": "pesisir-karya",
+    "sourceType": "demo-fixture",
+    "sourceUrl": null,
+    "version": "demo-contract-v1",
+    "updatedAt": "2026-12-27T00:00:00Z",
+    "validUntil": null,
+    "dataStatus": "synthetic",
+    "managedBy": "pangandaran_hub",
+    "verifiedByBusiness": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "woven-pouch",
+  "businessId": "pesisir-karya",
+  "producerId": "anyam-sagara",
+  "name": "Small Woven Keepsake Pouch",
+  "category": "craft",
+  "description": "Fictional craft from a demo producer.",
+  "priceIdr": 70000,
+  "stock": 8,
+  "ingredients": [],
+  "listedAllergens": [],
+  "shelfLifeDays": null,
+  "fragile": false,
+  "luggageSize": "small",
+  "pickupLocationIds": [
+    "pantai-barat-coop-counter"
+  ],
+  "image": "img/woven-pouch.jpg",
+  "provenance": {
+    "ownerBusinessId": "pesisir-karya",
+    "sourceType": "demo-fixture",
+    "sourceUrl": null,
+    "version": "demo-contract-v1",
+    "updatedAt": "2026-12-27T00:00:00Z",
+    "validUntil": null,
+    "dataStatus": "synthetic",
+    "managedBy": "pangandaran_hub",
+    "verifiedByBusiness": false
+  }
+}

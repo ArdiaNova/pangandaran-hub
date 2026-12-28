@@ -1,0 +1,97 @@
+# Pangandaran Hub
+
+A fictional demonstration of the open agentic web. The visitor's browser asks three independent
+Pangandaran businesses for what they own (a guesthouse, a tour operator and a producer
+collective), ranks the answers by rules the visitor can read, and shows every fee. Pangandaran Hub
+holds none of the businesses' data.
+
+Everything is simulated: the businesses, rooms, tours, products, prices, availability,
+conditions, commissions and reservations. No payment is taken and nothing is booked.
+
+## The four sites
+
+| Site | Local origin | Folder |
+| --- | --- | --- |
+| Pangandaran Hub (this site) | `http://127.0.0.1:8090` | `examples/pangandaran_hub` |
+| Teras Laut Guesthouse | `http://127.0.0.1:8091` | `examples/teras_laut_guesthouse` |
+| Samudra Pangandaran Tours | `http://127.0.0.1:8092` | `examples/samudra_pangandaran_tours` |
+| Pesisir Karya UMKM Collective | `http://127.0.0.1:8093` | `examples/pesisir_karya_umkm` |
+
+Each site publishes its own `agent-manifest.json`, network file and actions. The concierge
+asks for one named network per business, only after the visitor approves that business.
+
+## Run it
+
+From the repository root, with Node 22:
+
+```shell
+node skills/agentify-website/scripts/serve_site.mjs examples/pangandaran_hub --host 127.0.0.1 --port 8090 &
+node skills/agentify-website/scripts/serve_site.mjs examples/teras_laut_guesthouse --host 127.0.0.1 --port 8091 &
+node skills/agentify-website/scripts/serve_site.mjs examples/samudra_pangandaran_tours --host 127.0.0.1 --port 8092 &
+node skills/agentify-website/scripts/serve_site.mjs examples/pesisir_karya_umkm --host 127.0.0.1 --port 8093 &
+```
+
+Open `http://127.0.0.1:8090/` and press **Run complete demo**.
+
+## Two modes
+
+- **Instant Demo.** A scripted local model drives the real agent networks and the real action
+  code of all four sites. It uses no language model and no external API, and every answer is
+  labelled as scripted. The page can contact only the four site origins; anything else is
+  blocked and counted in the Data tab.
+- **Live AI.** You supply an OpenAI-compatible provider URL, a model that supports tool calling,
+  and your key in **Model settings**. The key stays in your browser and goes only to that
+  provider. No business receives it.
+
+## What each business receives
+
+Only the fields it needs, listed in `js/requests.js`: dates, party size, budgets and the
+preferences that apply to it. Never a name, email, phone, key, another business's reply or the
+conversation. A peer that redirects a request is refused.
+
+## Ranking and money
+
+Offers are ranked on availability, budget, route, preferences and accessibility. Commission is
+calculated after ranking and never changes the order; a property test enforces this. The
+Money tab shows the traveler total, Pangandaran Hub's coordination fee and each commission.
+
+## Tests
+
+```shell
+cd examples/pangandaran_hub
+npm install
+npm test            # unit and property tests
+```
+
+Browser checks need Node 22, Chrome or Chromium (set `CHROME` if it is not found) and the four
+sites running:
+
+```shell
+node tests/browser/run-demo.mjs               # prints the whole demo, including a lost-reply reservation
+node tests/browser/check-ui.mjs               # asserts consent, origins, tabs, money and 360 px layout
+node tests/browser/check-redirect.mjs         # a redirecting peer is refused
+node tests/browser/check-provider-errors.mjs  # no key, 401, 404 and offline guidance
+node tests/browser/run-live.mjs 5             # Live AI runs; needs ~/.config/ardianova/llm.env
+```
+
+`run-live.mjs` reads `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` from
+`~/.config/ardianova/llm.env`, outside the repository. The provider must allow browser requests
+(CORS) from `http://127.0.0.1:8090`.
+
+## Files
+
+- `js/`: pure logic (package composition, ranking, economics, requests) and the page's views.
+- `site-actions.js`: the page's registered actions.
+- `pangandaran_hub.hocon`: the agent network source. Rebuild generated files with
+  `node ../../skills/agentify-website/scripts/build_network.mjs pangandaran_hub.hocon --manifest agent-manifest.json`.
+- `runtime/`: the unchanged agent runtime, byte-identical to the skill copy (a test checks this).
+- `data/economics.json`: the fictional fee and commission fixtures.
+- `data/credits.json`: photo credit.
+
+## Licence and credits
+
+Code is Apache-2.0 (see `LICENSE`). The header photo, "Pantai Pangandaran.jpg" by Hahnsaja, is
+CC BY-SA 4.0 from Wikimedia Commons, resized. Source and licence are in `data/credits.json` and
+on the policies page.
+
+The business-facing data contract and validator are in `packages/ardianova-partner-kit`.

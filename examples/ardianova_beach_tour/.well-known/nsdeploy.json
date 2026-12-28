@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "ardianova_beach_tour",
+      "front_man": "itinerary_agent",
+      "aliases": [
+        "ardianova_beach_tour",
+        "itinerary_agent"
+      ],
+      "url": "ardianova_beach_tour"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

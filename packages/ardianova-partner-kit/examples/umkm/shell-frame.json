@@ -1,0 +1,30 @@
+{
+  "id": "shell-frame",
+  "businessId": "pesisir-karya",
+  "producerId": "karang-karya",
+  "name": "Decorative Shell Frame",
+  "category": "craft",
+  "description": "Fictional craft from a demo producer.",
+  "priceIdr": 120000,
+  "stock": 4,
+  "ingredients": [],
+  "listedAllergens": [],
+  "shelfLifeDays": null,
+  "fragile": true,
+  "luggageSize": "medium",
+  "pickupLocationIds": [
+    "pantai-barat-coop-counter"
+  ],
+  "image": "img/shell-frame.jpg",
+  "provenance": {
+    "ownerBusinessId": "pesisir-karya",
+    "sourceType": "demo-fixture",
+    "sourceUrl": null,
+    "version": "demo-contract-v1",
+    "updatedAt": "2026-12-27T00:00:00Z",
+    "validUntil": null,
+    "dataStatus": "synthetic",
+    "managedBy": "pangandaran_hub",
+    "verifiedByBusiness": false
+  }
+}

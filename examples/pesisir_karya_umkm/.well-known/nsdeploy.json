@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pesisir_karya_umkm",
+      "front_man": "gift_advisor",
+      "aliases": [
+        "pesisir_karya_umkm",
+        "gift_advisor"
+      ],
+      "url": "pesisir_karya_umkm"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

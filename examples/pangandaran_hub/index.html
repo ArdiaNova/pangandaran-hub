@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pangandaran Hub — one trip, local businesses stay independent</title>
+  <meta name="description" content="A fictional demonstration: a visitor's browser connects independent Pangandaran businesses, with visible ranking and every fee disclosed.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="#top">Pangandaran Hub</a>
+      <nav aria-label="Main"><a href="#demo">Try it</a><a href="#network">The network</a><a href="#businesses">For local businesses</a><a href="policies.html">Policies</a></nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top" aria-labelledby="hero-heading">
+    <div class="hero-inner">
+      <p class="eyebrow">Open local travel concierge · Pangandaran, West Java</p>
+      <h1 id="hero-heading">One trip. Local businesses stay independent.</h1>
+      <p class="lead">Your browser asks a guesthouse, a tour operator and a local producer collective for what they own, ranks their answers on rules you can read, and shows every fee. No marketplace holds their data.</p>
+      <p class="actions">
+        <button type="button" class="button" id="demo-button" disabled>Run complete demo — no API key</button>
+        <button type="button" class="button ghost" id="live-button" disabled>Use my own AI model</button>
+      </p>
+      <p class="fine">The demo is a scripted run with no AI model and no external API. You approve each business separately.</p>
+    </div>
+  </section>
+
+  <main>
+    <p class="notice" id="notice-synthetic"><strong>Fictional demonstration.</strong> Pangandaran Hub and the three businesses are fictional. Every price, availability, condition, stock count, commission and reservation is simulated. No payment is taken.</p>
+
+    <section id="demo" aria-labelledby="demo-heading">
+      <h2 id="demo-heading">Plan the trip</h2>
+      <div class="request" aria-labelledby="request-heading">
+        <h3 id="request-heading">The request</h3>
+        <dl id="request-summary" class="summary"></dl>
+        <p class="small">Each business receives only the fields it needs, and only after you approve it.</p>
+      </div>
+      <div class="mode-control" role="group" aria-label="Mode">
+        <button type="button" id="mode-demo" aria-pressed="false" disabled>Instant Demo</button>
+        <button type="button" id="mode-live" aria-pressed="false" disabled>Live AI</button>
+      </div>
+      <p id="mode-label" class="mode" role="status">Mode: choose Instant Demo or Live AI.</p>
+      <p id="assistant-status" role="status">Connecting the assistant…</p>
+      <p id="provider-notice" class="notice" role="alert" hidden></p>
+      <div class="demo-actions">
+        <button type="button" id="reserve-button" disabled>Reserve the gift pickup (simulate a lost reply)</button>
+        <button type="button" id="settings-button">Model settings</button>
+      </div>
+      <div id="package" class="package" hidden></div>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="agents" hidden></div>
+        <details class="runtime-settings" hidden><summary>Runtime provider setup</summary><div data-ns-slot="settings"></div></details>
+        <div data-ns-slot="chat"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="proof-heading">
+      <h2 id="proof-heading">Proof: what happened and where data went</h2>
+      <div class="proof">
+        <div role="tablist" aria-label="Proof" class="tabs" id="proof-tabs">
+          <button type="button" role="tab" id="tab-flow" aria-controls="panel-flow" aria-selected="true" tabindex="0">Flow</button>
+          <button type="button" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1">Data</button>
+          <button type="button" role="tab" id="tab-money" aria-controls="panel-money" aria-selected="false" tabindex="-1">Money</button>
+          <button type="button" role="tab" id="tab-transaction" aria-controls="panel-transaction" aria-selected="false" tabindex="-1">Transaction</button>
+        </div>
+        <div role="tabpanel" id="panel-flow" aria-labelledby="tab-flow" tabindex="0"><div id="trace"></div></div>
+        <div role="tabpanel" id="panel-data" aria-labelledby="tab-data" tabindex="0" hidden><div id="proof-data"><p class="small">Run the demo to see which fields each business received.</p></div></div>
+        <div role="tabpanel" id="panel-money" aria-labelledby="tab-money" tabindex="0" hidden><div id="proof-money"><p class="small">Run the demo to see every fee and commission.</p></div></div>
+        <div role="tabpanel" id="panel-transaction" aria-labelledby="tab-transaction" tabindex="0" hidden><div id="ledger"><p class="small">No reservation has been started.</p></div></div>
+      </div>
+    </section>
+
+    <section id="network" aria-labelledby="network-heading">
+      <h2 id="network-heading">Four independent sites</h2>
+      <p>Each site publishes its own agent network. Pangandaran Hub never copies their catalogues.</p>
+      <ul class="sites" id="sites"></ul>
+    </section>
+
+    <section id="businesses" aria-labelledby="businesses-heading">
+      <h2 id="businesses-heading">For local businesses</h2>
+      <p>A business keeps its prices, stock and reservations. It can publish its own network, ask Pangandaran Hub to host a clearly labelled managed bundle, import a spreadsheet, or connect an authorized system. The open-source Partner Kit defines the data contract and a validator. Planning is free for travelers. Fees and commissions are shown, and commission never affects ranking.</p>
+      <p><a class="button" href="partner-kit.html">Read the Partner Kit</a></p>
+    </section>
+  </main>
+  <footer><p><a href="policies.html">Policies and photo credit</a> · <a href="partner-kit.html">Partner Kit</a> · Pangandaran Hub is a fictional demonstration of the open agentic web.</p></footer>
+</body>
+</html>

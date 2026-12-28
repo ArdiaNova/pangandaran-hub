@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pangandaran-hub.example/schemas/business.schema.json",
+  "title": "Partner business profile",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "coordinator",
+        "accommodation",
+        "tour",
+        "umkm"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "origin": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 500
+    },
+    "fictionalDemo": {
+      "type": "boolean"
+    },
+    "notice": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "ownerBusinessId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": [
+            "demo-fixture",
+            "business-network",
+            "managed",
+            "csv",
+            "api",
+            "database"
+          ]
+        },
+        "sourceUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "validUntil": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dataStatus": {
+          "type": "string",
+          "enum": [
+            "synthetic",
+            "live",
+            "stale"
+          ]
+        },
+        "managedBy": {
+          "type": "string",
+          "enum": [
+            "business",
+            "pangandaran_hub"
+          ]
+        },
+        "verifiedByBusiness": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "ownerBusinessId",
+        "sourceType",
+        "sourceUrl",
+        "version",
+        "updatedAt",
+        "validUntil",
+        "dataStatus",
+        "managedBy",
+        "verifiedByBusiness"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "type",
+    "description",
+    "origin",
+    "fictionalDemo",
+    "notice",
+    "provenance"
+  ],
+  "additionalProperties": false
+}

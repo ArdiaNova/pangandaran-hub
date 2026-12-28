@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "teras_laut_guesthouse",
+      "front_man": "stay_advisor",
+      "aliases": [
+        "teras_laut_guesthouse",
+        "stay_advisor"
+      ],
+      "url": "teras_laut_guesthouse"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

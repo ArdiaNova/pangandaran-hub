@@ -1,0 +1,23 @@
+{
+  "brand": "Teras Laut Guesthouse",
+  "networks": [{
+    "name": "teras_laut_guesthouse",
+    "front_man": "stay_advisor",
+    "hocon": "./teras_laut_guesthouse.network.json",
+    "description": "Read fictional Pangandaran room facts, check simulated availability and calculate an indicative IDR stay quote.",
+    "tags": ["agentified-website", "synthetic-demo", "accommodation"],
+    "sample_queries": ["Quote one room for four guests for two nights starting two days from today."]
+  }],
+  "llm_router": { "base_url": "https://api.groq.com/openai/v1", "mock": false, "byok_router": "https://api.groq.com/openai/v1" },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "This peer calls no other sites." },
+  "agent_mcp": { "protocol": "nsdeploy-agent-mcp/v1", "network": "teras_laut_guesthouse", "front_man": "stay_advisor", "available": false, "reason": "Static browser bundle." },
+  "theme": { "primary": "#0d4b48" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "teras_laut_guesthouse", "front_man": "stay_advisor", "aliases": ["teras_laut_guesthouse", "stay_advisor"], "url": "teras_laut_guesthouse" }],
+    "imports": [], "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false },
+  "actions": { "version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html", "agentTools": ["get_rooms", "check_availability", "quote_stay"] }
+}

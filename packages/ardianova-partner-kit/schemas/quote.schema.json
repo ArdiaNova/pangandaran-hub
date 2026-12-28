@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pangandaran-hub.example/schemas/quote.schema.json",
+  "title": "Partner quote",
+  "type": "object",
+  "properties": {
+    "quoteId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "businessId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "offerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "qty": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "unitIdr": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "totalIdr": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          }
+        },
+        "required": [
+          "offerId",
+          "label",
+          "qty",
+          "unitIdr",
+          "totalIdr"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "subtotalIdr": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "totalIdr": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "currency": {
+      "type": "string",
+      "const": "IDR"
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      },
+      "minItems": 0,
+      "maxItems": 20
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "ownerBusinessId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": [
+            "demo-fixture",
+            "business-network",
+            "managed",
+            "csv",
+            "api",
+            "database"
+          ]
+        },
+        "sourceUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "validUntil": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dataStatus": {
+          "type": "string",
+          "enum": [
+            "synthetic",
+            "live",
+            "stale"
+          ]
+        },
+        "managedBy": {
+          "type": "string",
+          "enum": [
+            "business",
+            "pangandaran_hub"
+          ]
+        },
+        "verifiedByBusiness": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "ownerBusinessId",
+        "sourceType",
+        "sourceUrl",
+        "version",
+        "updatedAt",
+        "validUntil",
+        "dataStatus",
+        "managedBy",
+        "verifiedByBusiness"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "quoteId",
+    "businessId",
+    "items",
+    "subtotalIdr",
+    "totalIdr",
+    "currency",
+    "assumptions",
+    "provenance"
+  ],
+  "additionalProperties": false
+}

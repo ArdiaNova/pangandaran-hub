@@ -1,0 +1,22 @@
+{
+  "rooms": [
+    {
+      "id": "family-courtyard", "name": "Family Courtyard Room", "description": "A fictional ground-floor room for families.",
+      "capacity": 4, "amenities": ["air conditioning", "private bathroom", "breakfast", "refill water"],
+      "accessibility": ["ground floor", "step-free entrance"], "nightlyIdr": 425000,
+      "availableRelativeDays": [1, 2, 3, 4, 5, 6, 7], "quantity": 2
+    },
+    {
+      "id": "garden-twin", "name": "Garden Twin Room", "description": "A fictional compact twin room facing the garden.",
+      "capacity": 2, "amenities": ["air conditioning", "private bathroom", "breakfast"],
+      "accessibility": ["one flight of stairs"], "nightlyIdr": 325000,
+      "availableRelativeDays": [1, 2, 3, 4, 6, 7], "quantity": 3
+    },
+    {
+      "id": "sea-breeze-suite", "name": "Sea Breeze Suite", "description": "A fictional larger room with a sitting area.",
+      "capacity": 3, "amenities": ["air conditioning", "private bathroom", "breakfast", "sitting area"],
+      "accessibility": ["ground floor", "one entrance step"], "nightlyIdr": 550000,
+      "availableRelativeDays": [2, 3, 4, 5, 6], "quantity": 1
+    }
+  ]
+}

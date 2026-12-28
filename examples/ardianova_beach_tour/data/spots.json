@@ -1,0 +1,196 @@
+{
+  "spots": [
+    {
+      "id": "pantai-timur",
+      "name": "Pantai Timur",
+      "area": "Pangandaran town, east coast",
+      "bestTime": "sunrise",
+      "description": "Calm east-facing beach for sunrise and watersports.",
+      "opens": "05:00",
+      "closes": "18:00",
+      "activities": [
+        {
+          "id": "timur-sunrise",
+          "name": "Sunrise viewing",
+          "type": "land",
+          "durationMin": 60,
+          "startAfter": "05:00"
+        },
+        {
+          "id": "timur-watersports",
+          "name": "Watersports (banana boat and jet ski)",
+          "type": "water",
+          "durationMin": 90,
+          "safeAlternativeId": "timur-warung"
+        },
+        {
+          "id": "timur-warung",
+          "name": "Beachfront seafood warung stop",
+          "type": "land",
+          "durationMin": 60
+        }
+      ],
+      "travelMinutes": {
+        "pantai-barat": 10,
+        "cagar-alam": 8,
+        "green-canyon": 55,
+        "citumang": 45,
+        "batu-karas": 50
+      }
+    },
+    {
+      "id": "pantai-barat",
+      "name": "Pantai Barat",
+      "area": "Pangandaran town, west coast",
+      "bestTime": "sunset",
+      "description": "Wide black-sand beach for sunset and relaxed beach time.",
+      "opens": "05:00",
+      "closes": "19:00",
+      "activities": [
+        {
+          "id": "barat-beach",
+          "name": "Beach time",
+          "type": "land",
+          "durationMin": 90
+        },
+        {
+          "id": "barat-sunset",
+          "name": "Sunset viewing",
+          "type": "land",
+          "durationMin": 60,
+          "startAfter": "16:30"
+        }
+      ],
+      "travelMinutes": {
+        "pantai-timur": 10,
+        "cagar-alam": 6,
+        "green-canyon": 50,
+        "citumang": 40,
+        "batu-karas": 45
+      }
+    },
+    {
+      "id": "cagar-alam",
+      "name": "Cagar Alam",
+      "area": "Pangandaran Nature Reserve",
+      "bestTime": "morning",
+      "description": "Nature reserve with forest trails and limestone caves.",
+      "opens": "07:00",
+      "closes": "17:00",
+      "activities": [
+        {
+          "id": "cagar-walk",
+          "name": "Nature walk",
+          "type": "land",
+          "durationMin": 120
+        },
+        {
+          "id": "cagar-caves",
+          "name": "Cave visit",
+          "type": "land",
+          "durationMin": 60
+        }
+      ],
+      "travelMinutes": {
+        "pantai-timur": 8,
+        "pantai-barat": 6,
+        "green-canyon": 50,
+        "citumang": 42,
+        "batu-karas": 47
+      }
+    },
+    {
+      "id": "green-canyon",
+      "name": "Green Canyon (Cukang Taneuh)",
+      "area": "Cijulang",
+      "bestTime": "morning",
+      "description": "Riverboat trip through a green limestone canyon.",
+      "opens": "07:00",
+      "closes": "16:00",
+      "activities": [
+        {
+          "id": "canyon-riverboat",
+          "name": "Riverboat trip",
+          "type": "water",
+          "durationMin": 120,
+          "safeAlternativeId": "canyon-viewpoint"
+        },
+        {
+          "id": "canyon-viewpoint",
+          "name": "Canyon viewpoint and village walk",
+          "type": "land",
+          "durationMin": 60
+        }
+      ],
+      "travelMinutes": {
+        "pantai-timur": 55,
+        "pantai-barat": 50,
+        "cagar-alam": 50,
+        "citumang": 30,
+        "batu-karas": 25
+      }
+    },
+    {
+      "id": "citumang",
+      "name": "Citumang",
+      "area": "Parigi",
+      "bestTime": "midday",
+      "description": "Forest stream with body rafting.",
+      "opens": "08:00",
+      "closes": "16:00",
+      "activities": [
+        {
+          "id": "citumang-rafting",
+          "name": "Body rafting",
+          "type": "water",
+          "durationMin": 90,
+          "safeAlternativeId": "citumang-walk"
+        },
+        {
+          "id": "citumang-walk",
+          "name": "Forest stream walk",
+          "type": "land",
+          "durationMin": 60
+        }
+      ],
+      "travelMinutes": {
+        "pantai-timur": 45,
+        "pantai-barat": 40,
+        "cagar-alam": 42,
+        "green-canyon": 30,
+        "batu-karas": 40
+      }
+    },
+    {
+      "id": "batu-karas",
+      "name": "Batu Karas",
+      "area": "Cijulang coast",
+      "bestTime": "afternoon",
+      "description": "Relaxed surf beach with gentle waves for beginners.",
+      "opens": "06:00",
+      "closes": "18:00",
+      "activities": [
+        {
+          "id": "karas-surf",
+          "name": "Relaxed surfing lesson",
+          "type": "water",
+          "durationMin": 120,
+          "safeAlternativeId": "karas-lunch"
+        },
+        {
+          "id": "karas-lunch",
+          "name": "Seafood lunch by the bay",
+          "type": "land",
+          "durationMin": 60
+        }
+      ],
+      "travelMinutes": {
+        "pantai-timur": 50,
+        "pantai-barat": 45,
+        "cagar-alam": 47,
+        "green-canyon": 25,
+        "citumang": 40
+      }
+    }
+  ]
+}

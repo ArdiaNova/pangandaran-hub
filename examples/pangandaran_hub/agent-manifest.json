@@ -1,0 +1,65 @@
+{
+  "brand": "Pangandaran Hub",
+  "networks": [
+    {
+      "name": "pangandaran_hub",
+      "front_man": "travel_concierge",
+      "hocon": "./pangandaran_hub.network.json",
+      "description": "Plan a Pangandaran stay, a safety-checked tour and a route-aware local gift pickup from independent businesses, with visible ranking and every fee disclosed.",
+      "tags": ["agentified-website", "synthetic-demo", "local-commerce", "tourism"],
+      "sample_queries": [
+        "Plan a two-night stay for four people with a safe full-day tour and peanut-free local gifts under Rp 2,000,000."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.groq.com/openai/v1",
+    "mock": false,
+    "byok_router": "https://api.groq.com/openai/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8091",
+    "http://127.0.0.1:8092",
+    "http://127.0.0.1:8093"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts only the three listed fictional business peers, one at a time, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pangandaran_hub",
+    "front_man": "travel_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#1b2a4a" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pangandaran_hub",
+        "front_man": "travel_concierge",
+        "aliases": ["pangandaran_hub", "travel_concierge"],
+        "url": "pangandaran_hub"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["compose_package", "get_disclosure_report", "begin_reservation", "record_reservation_outcome"]
+  }
+}
