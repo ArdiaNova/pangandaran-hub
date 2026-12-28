@@ -3,7 +3,7 @@
   "name": "Teras Laut Guesthouse",
   "type": "accommodation",
   "description": "A fictional Pangandaran guesthouse created for the Pangandaran Hub open local commerce demonstration.",
-  "origin": "http://127.0.0.1:8091",
+  "origin": "https://teraslautguesthouse.vercel.app",
   "fictionalDemo": true,
   "notice": "Fictional business and synthetic prices and availability for demonstration. No payment is taken.",
   "commission": { "ratePct": 5, "fixedIdr": 0, "basis": "selected-line-gross", "simulated": true },

@@ -18,9 +18,9 @@
     "byok_router": "https://api.groq.com/openai/v1"
   },
   "allowed_peers": [
-    "http://127.0.0.1:8091",
-    "http://127.0.0.1:8092",
-    "http://127.0.0.1:8093"
+    "https://teraslautguesthouse.vercel.app",
+    "https://samudrapangandarantours.vercel.app",
+    "https://pesisirkaryaumkm.vercel.app"
   ],
   "peer_policy": {
     "mode": "closed",

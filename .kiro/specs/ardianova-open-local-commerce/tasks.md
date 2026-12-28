@@ -169,8 +169,8 @@ The concierge is now **Pangandaran Hub**: folder `examples/pangandaran_hub`, net
   - _Requirements: 5, 14, 17_
 
 - [ ] 17. Permanent deployment
-  - [ ] 17.1 Deploy four clean static bundles to stable HTTPS origins
-  - [ ] 17.2 Replace local origin placeholders and rebuild all generated outputs
+  - [x] 17.1 Deploy four clean static bundles to stable HTTPS origins (Vercel: pangandaran-hub, teraslautguesthouse, samudrapangandarantours, pesisirkaryaumkm .vercel.app)
+  - [x] 17.2 Replace local origin placeholders and rebuild all generated outputs (pangandaran_hub/origins.json and tools/set-origins.mjs dev|prod; committed state is prod)
   - [ ] 17.3 Test CORS, bridge framing, redirects and CSP
   - [ ] 17.4 Run conformance checks for all sites
   - [ ] 17.5 Run production cross-site browser tests from a fresh profile
@@ -179,7 +179,7 @@ The concierge is now **Pangandaran Hub**: folder `examples/pangandaran_hub`, net
 
 - [ ] 18. Public repository and community package
   - [x] 18.1 Add explicit open-source licences (Apache-2.0 LICENSE and package.json licence in all four sites and the kit; photo credits in data/credits.json and policies pages; examples/pangandaran_hub/tests/credits.test.mjs)
-  - [ ] 18.2 Publish Partner Kit schemas, validator, examples and onboarding docs (ready locally in packages/ardianova-partner-kit: 7 tests, 21 examples valid; publishing waits for the public repo)
+  - [x] 18.2 Publish Partner Kit schemas, validator, examples and onboarding docs (pushed to github.com/ArdiaNova/pangandaran-hub, packages/ardianova-partner-kit)
   - [x] 18.3 Publish Outcome Ledger docs and test vectors (examples/pesisir_karya_umkm/docs/outcome-ledger.md and outcome-ledger.vectors.json, run by tests/vectors.test.mjs)
   - [x] 18.4 Document synthetic/live/managed data replacement (Partner Kit README, "Replacing demo records" and onboarding modes)
   - [ ] 18.5 Run secret, licence and clean-install checks

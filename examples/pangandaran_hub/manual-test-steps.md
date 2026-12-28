@@ -11,7 +11,19 @@ You need Node 22 and a desktop browser (Chrome, Chromium, Firefox or Edge).
 businesses accept calls only from `127.0.0.1:8090`. At any other address the page shows
 **"Wrong address"** with a link to the right one, and the demo button stays disabled.
 
-## 1. Start the four sites
+## 1. Switch to local addresses and start the four sites
+
+The repository is committed with the **production** (Vercel) addresses. For local testing, switch
+the four sites to their local addresses first, from the repository root:
+
+```shell
+node examples/pangandaran_hub/tools/set-origins.mjs dev
+```
+
+It prints "Now: dev". Run `node examples/pangandaran_hub/tools/set-origins.mjs` with no argument
+to see the current state. Switch back with `... set-origins.mjs prod` before you commit.
+
+Then start the sites:
 
 From the repository root (`agentic-web/`), in one terminal:
 
@@ -171,11 +183,23 @@ limits. When that happens the page says so, for example "reached its limit (HTTP
 not finish within the 90 seconds each message gets". That is a provider limit, not a site
 fault. Instant Demo is unaffected.
 
+## 11. The live Vercel sites
+
+No servers or switching needed. Open **https://pangandaran-hub.vercel.app/** in a private window
+and repeat steps 2 to 8. Differences from local:
+
+- Consent cards show `teraslautguesthouse.vercel.app`, `samudrapangandarantours.vercel.app` and
+  `pesisirkaryaumkm.vercel.app` in place of the `127.0.0.1` addresses.
+- The Data tab lists those three addresses plus `pangandaran-hub.vercel.app`, with **blocked: 0**.
+- The reservation popup opens on `pesisirkaryaumkm.vercel.app`.
+- Opening a preview deployment address (the long `pangandaran-hub-<id>-….vercel.app` kind) shows
+  **"Wrong address"**. Only the main address works, because the businesses accept exactly that one.
+
 ## Troubleshooting
 
 | What you see | Likely cause | What to do |
 | --- | --- | --- |
-| "Wrong address" notice, or both businesses "declined" without you clicking Decline | Site opened as `localhost` | Use `http://127.0.0.1:8090/` |
+| "Wrong address" notice, or both businesses "declined" without you clicking Decline | Site opened as `localhost`, or origins still set to `prod` | Use `http://127.0.0.1:8090/` and run `set-origins.mjs dev` |
 | Page does not load, or "This site can't be reached" | Servers not running | Repeat step 1 and keep the terminal open |
 | Stuck on "Connecting the assistant…" | 8090 serves an old folder, or a file failed to load | Check step 1; open developer tools → Console for errors |
 | Demo answers "Live AI" and does nothing | You typed your own question in Instant Demo | Instant Demo only runs its fixed scenario. Use the button, or switch to Live AI |
@@ -192,6 +216,7 @@ The same checks run unattended (Node 22, sites running):
 cd examples/pangandaran_hub
 npm test
 node tests/browser/check-ui.mjs        # steps 3, 4, 5, 7 and 8
+ORIGINS=prod node tests/browser/check-ui.mjs   # the same against the Vercel sites
 node tests/browser/run-demo.mjs        # steps 3 to 6, printed
 node tests/browser/check-redirect.mjs  # a redirecting business is refused
 ```

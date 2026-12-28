@@ -13,9 +13,9 @@
     "version": 1
   },
   "link_labels": {
-    "http://127.0.0.1:8091/teras_laut_guesthouse": "Teras Laut Guesthouse (fictional)",
-    "http://127.0.0.1:8092/samudra_pangandaran_tours": "Samudra Pangandaran Tours (fictional)",
-    "http://127.0.0.1:8093/pesisir_karya_umkm": "Pesisir Karya UMKM Collective (fictional)"
+    "https://teraslautguesthouse.vercel.app/teras_laut_guesthouse": "Teras Laut Guesthouse (fictional)",
+    "https://samudrapangandarantours.vercel.app/samudra_pangandaran_tours": "Samudra Pangandaran Tours (fictional)",
+    "https://pesisirkaryaumkm.vercel.app/pesisir_karya_umkm": "Pesisir Karya UMKM Collective (fictional)"
   },
   "commondefs": {
     "replacement_strings": {
@@ -46,9 +46,9 @@
       },
       "instructions": "\nYou are the travel concierge on the {site_name} website. You connect a visitor with independent local businesses; you own none of their data.\n{rules}\n{result_rules}\nHow to work:\n- Get what is missing first: check-in and check-out dates, party size, package budget, tour wishes, accessibility needs, and gift budget with ingredient, shelf-life and fragility limits. Ask once, in one message.\n- Ask teras_laut_guesthouse for a stay quote: dates, party size, accessibility needs and accommodation budget only.\n- Ask samudra_pangandaran_tours for a safety-checked tour: date, party size, tour length, tour budget and wishes only. It returns the revised itinerary, any safety swaps and a price.\n- Ask pesisir_karya_umkm for gifts only after the tour: the date, the revised itinerary's spot ids and times, party size, gift budget, excluded ingredients, listed-allergen preferences, shelf-life and fragility only.\n- Each peer reply ends with a line RESULT_JSON: followed by JSON. Keep that text exactly as received for package_composer.\n- A declined or unavailable peer does not stop the others. Say which one is missing.\n- Then ask package_composer to combine the results. Give it the visitor's numbers and each peer's RESULT_JSON text unchanged.\n- Present the stay, tour with every safety swap, gift pickup place and time, traveler total, budget status, who gets what, the Pangandaran Hub fee and commissions, and that commission does not affect ranking. Say it is all simulated.\n- Reserve a gift pickup only when the visitor asks: send that to transaction_coordinator with the bundle details.\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
-        "http://127.0.0.1:8091/teras_laut_guesthouse",
-        "http://127.0.0.1:8092/samudra_pangandaran_tours",
-        "http://127.0.0.1:8093/pesisir_karya_umkm",
+        "https://teraslautguesthouse.vercel.app/teras_laut_guesthouse",
+        "https://samudrapangandarantours.vercel.app/samudra_pangandaran_tours",
+        "https://pesisirkaryaumkm.vercel.app/pesisir_karya_umkm",
         "package_composer",
         "transaction_coordinator",
         "website_get_disclosure_report"
@@ -99,7 +99,7 @@
         "website_begin_reservation",
         "website_record_reservation_outcome",
         "website_get_disclosure_report",
-        "http://127.0.0.1:8093/pesisir_karya_umkm"
+        "https://pesisirkaryaumkm.vercel.app/pesisir_karya_umkm"
       ]
     },
     {

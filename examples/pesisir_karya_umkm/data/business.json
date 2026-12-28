@@ -3,7 +3,7 @@
   "name": "Pesisir Karya UMKM Collective",
   "type": "umkm",
   "description": "A fictional collective of Pangandaran snack and craft producers for the Pangandaran Hub demonstration.",
-  "origin": "http://127.0.0.1:8093",
+  "origin": "https://pesisirkaryaumkm.vercel.app",
   "fictionalDemo": true,
   "notice": "Fictional collective, producers, products, prices, stock and reservations. No payment is taken.",
   "commission": {

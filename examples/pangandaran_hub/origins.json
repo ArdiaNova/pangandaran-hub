@@ -1,0 +1,5 @@
+{
+  "note": "The exact address of each site. Switch with: node tools/set-origins.mjs dev|prod",
+  "dev":  { "hub": "http://127.0.0.1:8090", "stay": "http://127.0.0.1:8091", "tour": "http://127.0.0.1:8092", "gifts": "http://127.0.0.1:8093" },
+  "prod": { "hub": "https://pangandaran-hub.vercel.app", "stay": "https://teraslautguesthouse.vercel.app", "tour": "https://samudrapangandarantours.vercel.app", "gifts": "https://pesisirkaryaumkm.vercel.app" }
+}

@@ -17,9 +17,9 @@
     "max_steps": 16,
     "cruse": { "version": 1 },
     "link_labels": {
-        "http://127.0.0.1:8091/teras_laut_guesthouse": "Teras Laut Guesthouse (fictional)",
-        "http://127.0.0.1:8092/samudra_pangandaran_tours": "Samudra Pangandaran Tours (fictional)",
-        "http://127.0.0.1:8093/pesisir_karya_umkm": "Pesisir Karya UMKM Collective (fictional)"
+        "https://teraslautguesthouse.vercel.app/teras_laut_guesthouse": "Teras Laut Guesthouse (fictional)",
+        "https://samudrapangandarantours.vercel.app/samudra_pangandaran_tours": "Samudra Pangandaran Tours (fictional)",
+        "https://pesisirkaryaumkm.vercel.app/pesisir_karya_umkm": "Pesisir Karya UMKM Collective (fictional)"
     },
     "commondefs": {
         "replacement_strings": {
@@ -75,9 +75,9 @@ How to work:
 {cruse_rules}
 """,
             "tools": [
-                "http://127.0.0.1:8091/teras_laut_guesthouse",
-                "http://127.0.0.1:8092/samudra_pangandaran_tours",
-                "http://127.0.0.1:8093/pesisir_karya_umkm",
+                "https://teraslautguesthouse.vercel.app/teras_laut_guesthouse",
+                "https://samudrapangandarantours.vercel.app/samudra_pangandaran_tours",
+                "https://pesisirkaryaumkm.vercel.app/pesisir_karya_umkm",
                 "package_composer",
                 "transaction_coordinator",
                 "website_get_disclosure_report"
@@ -133,7 +133,7 @@ Do not call render_cruse.
                 "website_begin_reservation",
                 "website_record_reservation_outcome",
                 "website_get_disclosure_report",
-                "http://127.0.0.1:8093/pesisir_karya_umkm"
+                "https://pesisirkaryaumkm.vercel.app/pesisir_karya_umkm"
             ]
         }
     ]

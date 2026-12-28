@@ -16,7 +16,7 @@ const el = (tag, text = "", className = "") => {
 
 export class ReservationWindow {
   /** Exact origins allowed to start it. Production replaces Pangandaran Hub's origin before the deploy build. */
-  static CALLERS = ["http://127.0.0.1:8090"];
+  static CALLERS = ["https://pangandaran-hub.vercel.app"];
   /** How long the window shows a lost reply before it closes. Tests set 0. */
   static LOST_REPLY_PAUSE_MS = 2500;
 

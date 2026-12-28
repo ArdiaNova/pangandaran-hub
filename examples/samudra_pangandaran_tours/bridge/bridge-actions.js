@@ -11,7 +11,7 @@ import { SiteActions } from "../site-actions.js";
 
 class BridgeActions {
   // Pangandaran Hub's fixed development origin. Production replaces this exact origin before build.
-  static CALLERS = ["http://127.0.0.1:8090"];
+  static CALLERS = ["https://pangandaran-hub.vercel.app"];
 
   static registerActions(actions) {
     actions.register(BridgeActions.spotsAction());

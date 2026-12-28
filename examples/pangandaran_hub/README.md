@@ -22,7 +22,8 @@ asks for one named network per business, only after the visitor approves that bu
 
 ## Run it
 
-From the repository root, with Node 22:
+From the repository root, with Node 22. First switch the sites to their local addresses with
+`node examples/pangandaran_hub/tools/set-origins.mjs dev` (see "Live deployment" below).
 
 ```shell
 node skills/agentify-website/scripts/serve_site.mjs examples/pangandaran_hub --host 127.0.0.1 --port 8090 &
@@ -32,6 +33,27 @@ node skills/agentify-website/scripts/serve_site.mjs examples/pesisir_karya_umkm 
 ```
 
 Open `http://127.0.0.1:8090/` and press **Run complete demo**.
+
+## Live deployment
+
+| Site | Address |
+| --- | --- |
+| Pangandaran Hub | https://pangandaran-hub.vercel.app |
+| Teras Laut Guesthouse | https://teraslautguesthouse.vercel.app |
+| Samudra Pangandaran Tours | https://samudrapangandarantours.vercel.app |
+| Pesisir Karya UMKM Collective | https://pesisirkaryaumkm.vercel.app |
+
+Each is a separate Vercel project built from this repository, with its site folder as the Root
+Directory, framework "Other" and no build command. `vercel.json` in each folder sends the same
+headers as `_headers`; a test keeps them in step.
+
+The sites only accept each other at these exact addresses, listed in `origins.json`. Switch every
+site between local and production addresses, and rebuild the generated files, with:
+
+```shell
+node tools/set-origins.mjs dev    # before local testing
+node tools/set-origins.mjs prod   # before committing
+```
 
 ## Two modes
 

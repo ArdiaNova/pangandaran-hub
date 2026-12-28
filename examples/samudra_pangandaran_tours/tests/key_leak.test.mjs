@@ -10,6 +10,7 @@ import "./ui_setup.mjs";
 import { LlmClient } from "../runtime/llm.js";
 import { TraceBus } from "../runtime/trace.js";
 import { createTracePanel } from "../js/trace-panel.js";
+import { readFileSync } from "node:fs";
 
 const PROVIDER = "https://provider.example/v1";
 const SITE_ORIGIN = "http://localhost:8081";
@@ -70,6 +71,9 @@ test("the site's own files never put a key in a URL or send one to another host"
   };
   await walk(site);
   const allowed = new Set(["api.groq.com", "www.w3.org", "localhost", "127.0.0.1", "[::1]", "console.groq.com", "commons.wikimedia.org", "partner.example", "example.com"]);
+  // The hub is the one caller this site names, at its local or production address.
+  const hub = JSON.parse(readFileSync(new URL("../../pangandaran_hub/origins.json", import.meta.url), "utf8"));
+  for (const mode of ["dev", "prod"]) allowed.add(new URL(hub[mode].hub).host);
   for (const file of files) {
     const text = await readFile(file, "utf8");
     for (const m of text.matchAll(/https?:\/\/([A-Za-z0-9\[][^\s/"'`)<>]*)/g)) assert.ok(allowed.has(m[1].replace(/:\d+$/, "")), `${file} mentions ${m[1]}`);

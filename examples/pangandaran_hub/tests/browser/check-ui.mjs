@@ -1,14 +1,18 @@
 // Asserting browser checks for tasks 13.8 and 14.1 to 14.3 and 14.5-style failure paths:
 //   node tests/browser/check-ui.mjs        (Node 22, Chrome/Chromium, four sites on 8090-8093)
+//   ORIGINS=prod node tests/browser/check-ui.mjs   (the deployed Vercel sites)
 // Exits 1 on the first failed assertion. Not part of `npm test`.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { Browser, sleep } from "./drive.mjs";
-const SITE = process.env.SITE ?? "http://127.0.0.1:8090/";
-const FOUR = ["http://127.0.0.1:8090", "http://127.0.0.1:8091", "http://127.0.0.1:8092", "http://127.0.0.1:8093"];
+const ORIGINS = JSON.parse(readFileSync(new URL("../../origins.json", import.meta.url), "utf8"))[process.env.ORIGINS ?? "dev"];
+const SITE = process.env.SITE ?? `${ORIGINS.hub}/`;
+const FOUR = Object.values(ORIGINS);
+// Which business a consent card is for, from the address it shows.
+const roleOf = (card) => Object.entries(ORIGINS).find(([role, o]) => role !== "hub" && card.includes(new URL(o).host))?.[0] ?? "?";
 const log = (...a) => console.log(...a);
 const PACKAGE_DONE = `/Complete simulated package|Partial package|Draft/.test(document.querySelector('#package')?.textContent ?? '')`;
 const CARD = `(() => { const c = [...document.querySelectorAll('.ns-consent')].find((x) => x.querySelector('button[data-d="allow"]')); return c ? c.innerText : null; })()`;
-const host = (card) => (card.match(/127\.0\.0\.1:(\d+)/) ?? [])[1];
 
 async function runDemo({ decline = [] } = {}) {
   const browser = await Browser.launch({ port: 9450 + decline.length });
@@ -24,9 +28,9 @@ async function runDemo({ decline = [] } = {}) {
     while (Date.now() < end && !(await page.eval(PACKAGE_DONE))) {
       const card = await page.eval(CARD);
       if (!card) { await sleep(400); continue; }
-      const port = host(card);
-      cards.push(port);
-      await page.click(decline.includes(port) ? '.ns-consent button[data-d="decline"]' : '.ns-consent button[data-d="allow"]');
+      const role = roleOf(card);
+      cards.push(role);
+      await page.click(decline.includes(role) ? '.ns-consent button[data-d="decline"]' : '.ns-consent button[data-d="allow"]');
       await sleep(700);
     }
     await page.waitFor(PACKAGE_DONE, { timeout: 5000, what: "a package" });
@@ -50,7 +54,7 @@ async function runDemo({ decline = [] } = {}) {
 
 log("14.1/14.2/14.3: approve every peer");
 const full = await runDemo();
-assert.deepEqual(full.cards.slice(0, 3).sort(), ["8091", "8092", "8093"], "one separate consent card per peer");
+assert.deepEqual(full.cards.slice(0, 3).sort(), ["gifts", "stay", "tour"], "one separate consent card per peer");
 assert.match(full.pkg, /Complete simulated package/);
 assert.deepEqual(full.origins.filter((o) => !FOUR.includes(o)), [], "only the four site origins are contacted");
 assert.deepEqual(full.errors, [], "no page errors");
@@ -64,7 +68,7 @@ assert.equal(full.overflow, 0, "nothing extends past a 360 px screen");
 assert.equal(full.scrollWidth, 360);
 
 log("14.3: decline Pesisir Karya independently");
-const partial = await runDemo({ decline: ["8093"] });
+const partial = await runDemo({ decline: ["gifts"] });
 assert.match(partial.pkg, /Partial package/);
 assert.match(partial.pkg, /Where to stay/);
 assert.match(partial.pkg, /Safe tour/);

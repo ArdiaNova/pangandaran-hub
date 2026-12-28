@@ -4,6 +4,9 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { SiteHarness } from "./site_harness.mjs";
+import { readFileSync as __readOrigins } from "node:fs";
+const HUB_ORIGINS = (() => { const o = JSON.parse(__readOrigins(new URL("../../pangandaran_hub/origins.json", import.meta.url), "utf8")); return [o.dev.hub, o.prod.hub]; })();
+const isHubOnly = (list) => Array.isArray(list) && list.length === 1 && HUB_ORIGINS.includes(list[0]);
 
 const SIX = ["apply_safety_check", "confirm_booking", "estimate_price", "get_conditions", "get_spots", "plan_itinerary"];
 
@@ -30,7 +33,7 @@ test("the bridge shares five stateless reads and never the booking", async () =>
   for (const d of definitions) {
     assert.equal(d.availability, "bridge");
     assert.equal(d.effect, "read");
-    assert.deepEqual(d.callerOrigins, ["http://127.0.0.1:8090"], d.name);
+    assert.ok(isHubOnly(d.callerOrigins), d.name);
   }
   const { SiteActions } = await import("../site-actions.js");
   assert.deepEqual([...SiteActions.SHARED_ON_BRIDGE].sort(), definitions.map((d) => d.name).sort());

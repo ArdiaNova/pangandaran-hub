@@ -9,6 +9,9 @@ import { setOrderService } from "../js/operations.js";
 import { OrderService } from "../js/order-service.js";
 import { MemoryStorage, OrderStore } from "../js/order-store.js";
 import { SiteActions } from "../site-actions.js";
+import { readFileSync as __readOrigins } from "node:fs";
+const HUB_ORIGINS = (() => { const o = JSON.parse(__readOrigins(new URL("../../pangandaran_hub/origins.json", import.meta.url), "utf8")); return [o.dev.hub, o.prod.hub]; })();
+const isHubOnly = (list) => Array.isArray(list) && list.length === 1 && HUB_ORIGINS.includes(list[0]);
 
 DataStore.loader = async (name) => JSON.parse(await readFile(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
 ReservationWindow.LOST_REPLY_PAUSE_MS = 0;
@@ -23,7 +26,7 @@ function open(over, { lose = false } = {}) {
   globalThis.document = StubDocument.fromHtml("<html><body></body></html>");
   const store = new OrderStore(new MemoryStorage());
   setOrderService(new OrderService({ store }));
-  const settled = ReservationWindow.start(args({ ...(lose ? { simulate_timeout_after_commit: true } : {}), ...over }), { callerOrigin: "http://127.0.0.1:8090" });
+  const settled = ReservationWindow.start(args({ ...(lose ? { simulate_timeout_after_commit: true } : {}), ...over }), { callerOrigin: ReservationWindow.CALLERS[0] });
   return { store, settled };
 }
 // Wait for the window to render from asynchronously loaded data. A fixed sleep raced with the
@@ -50,7 +53,7 @@ test("the window shows a readable order, the caller, the simulation notice and n
   const { settled } = open();
   await ready();
   const { intro, summary } = parts();
-  assert.match(text(intro), /127\.0\.0\.1:8090/);
+  assert.ok(text(intro).includes(new URL(ReservationWindow.CALLERS[0]).host), "names the calling hub");
   assert.match(text(intro), /fictional and simulated/);
   assert.match(text(intro), /No payment/);
   const t = text(summary);
@@ -115,7 +118,7 @@ test("a lost reply after the order is saved is shown, then reported as an unknow
 test("a stale price opens no window at all", async () => {
   globalThis.document = StubDocument.fromHtml("<html><body></body></html>");
   setOrderService(new OrderService({ store: new OrderStore(new MemoryStorage()) }));
-  const result = await ReservationWindow.start(args({ expected_total_idr: 1 }), { callerOrigin: "http://127.0.0.1:8090" });
+  const result = await ReservationWindow.start(args({ expected_total_idr: 1 }), { callerOrigin: ReservationWindow.CALLERS[0] });
   assert.equal(result.ok, false);
   assert.match(result.reason, /current total/);
   assert.equal(document.body.children.some((c) => c.tag === "main"), false);
@@ -127,7 +130,7 @@ test("the shared definition is irreversible, confirms in its own window and allo
   assert.equal(d.effect, "irreversible");
   assert.equal(d.availability, "bridge");
   assert.equal(d.confirmsInWindow, true);
-  assert.deepEqual(d.callerOrigins, ["http://127.0.0.1:8090"]);
+  assert.ok(isHubOnly(d.callerOrigins), String(d.callerOrigins));
   assert.deepEqual(d.inputSchema, local.inputSchema);
   assert.match(d.description, /never ask for it/);
 });

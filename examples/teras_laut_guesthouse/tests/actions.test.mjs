@@ -6,6 +6,9 @@ import { registerActions as bridgeRegister } from "../bridge/bridge-actions.js";
 import { addDays, localDateText } from "../js/date.js";
 import { DataStore } from "../js/data-store.js";
 import { registerActions, SiteActions } from "../site-actions.js";
+import { readFileSync as __readOrigins } from "node:fs";
+const HUB_ORIGINS = (() => { const o = JSON.parse(__readOrigins(new URL("../../pangandaran_hub/origins.json", import.meta.url), "utf8")); return [o.dev.hub, o.prod.hub]; })();
+const isHubOnly = (list) => Array.isArray(list) && list.length === 1 && HUB_ORIGINS.includes(list[0]);
 DataStore.loader=async(name)=>JSON.parse(await readFile(new URL(`../data/${name}.json`,import.meta.url),"utf8"));
 const scope={base:"http://127.0.0.1:8091",network:"teras_laut_guesthouse"};
 async function registry(register, definitions=[]){const r=new ActionRegistry(); await register({register:(d)=>(definitions.push(d),r.register(scope,d))}); return {r,definitions};}
@@ -16,7 +19,7 @@ test("page and bridge register the same three read schemas",async()=>{
  assert.deepEqual(local.definitions.map(d=>d.name),["get_rooms","check_availability","quote_stay"]);
  assert.deepEqual(bridge.definitions.map(d=>d.name),local.definitions.map(d=>d.name));
  for(const d of local.definitions) assert.equal(d.effect,"read");
- for(const d of bridge.definitions){assert.equal(d.effect,"read"); assert.equal(d.availability,"bridge"); assert.deepEqual(d.callerOrigins,["http://127.0.0.1:8090"]); assert.deepEqual(d.inputSchema,local.definitions.find(x=>x.name===d.name).inputSchema);}
+ for(const d of bridge.definitions){assert.equal(d.effect,"read"); assert.equal(d.availability,"bridge"); assert.ok(isHubOnly(d.callerOrigins),String(d.callerOrigins)); assert.deepEqual(d.inputSchema,local.definitions.find(x=>x.name===d.name).inputSchema);}
  assert.deepEqual(SiteActions.SHARED_ON_BRIDGE,local.definitions.map(d=>d.name));
 });
 
