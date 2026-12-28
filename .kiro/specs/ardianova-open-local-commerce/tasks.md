@@ -171,9 +171,9 @@ The concierge is now **Pangandaran Hub**: folder `examples/pangandaran_hub`, net
 - [ ] 17. Permanent deployment
   - [x] 17.1 Deploy four clean static bundles to stable HTTPS origins (Vercel: pangandaran-hub, teraslautguesthouse, samudrapangandarantours, pesisirkaryaumkm .vercel.app)
   - [x] 17.2 Replace local origin placeholders and rebuild all generated outputs (pangandaran_hub/origins.json and tools/set-origins.mjs dev|prod; committed state is prod)
-  - [ ] 17.3 Test CORS, bridge framing, redirects and CSP
+  - [x] 17.3 Test CORS, bridge framing, redirects and CSP (live: CORS * on public files, sandbox CSP via vercel.json, bridge frames load; redirect refusal tested locally)
   - [ ] 17.4 Run conformance checks for all sites
-  - [ ] 17.5 Run production cross-site browser tests from a fresh profile
+  - [ ] 17.5 Run production cross-site browser tests from a fresh profile (ORIGINS=prod check-ui.mjs passes on Vercel. Open: lost-reply reconciliation fails live, because *.vercel.app sites are separate sites and the embedded Pesisir frame gets partitioned storage, so it cannot read the order its popup saved)
   - [ ] 17.6 Confirm hosting through January 18, 2027
   - _Requirements: 2, 4, 16_
 

@@ -1,8 +1,10 @@
 // End-to-end Instant Demo in a real browser: node tests/browser/run-demo.mjs
 // Starts nothing itself: serve the four sites first (see README).
+import { readFileSync } from "node:fs";
 import { Browser, sleep } from "./drive.mjs";
+const ORIGINS = JSON.parse(readFileSync(new URL("../../origins.json", import.meta.url), "utf8"))[process.env.ORIGINS ?? "dev"];
 
-const SITE = process.env.SITE ?? "http://127.0.0.1:8090/";
+const SITE = process.env.SITE ?? `${ORIGINS.hub}/`;
 const OUT = process.env.OUT ?? "/tmp/ardianova";
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
@@ -54,7 +56,7 @@ try {
       const open = await page.eval(`(() => { const b = document.querySelector('.ns-consent button[data-d="open"]'); return b ? b.parentElement.parentElement.innerText.slice(0, 260) : null; })()`);
       if (open) { log("open-window prompt:", JSON.stringify(open.replace(/\s+/g, " "))); await page.click('.ns-consent button[data-d="open"]'); await sleep(1500); continue; }
       for (const t of await browser.pages()) {
-        if (t.targetId === page.targetId || !/:8093\//.test(t.url) || popupSeen.has(t.targetId + t.url)) continue;
+        if (t.targetId === page.targetId || !t.url.startsWith(ORIGINS.gifts + "/") || popupSeen.has(t.targetId + t.url)) continue;
         popupSeen.add(t.targetId + t.url);
         const popup = await browser.attach(t.targetId);
         await sleep(1200);

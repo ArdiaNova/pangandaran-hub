@@ -100,7 +100,12 @@ export function renderLedger(root, ledger, seen) {
     for (const status of history) appendInert(steps, "li", status.replace("_", " "), `step ${status}`);
     appendInert(item, "p", entry.bookingRef ? `Reference ${entry.bookingRef}` : "No reference yet.");
     appendInert(item, "p", `Write attempts: ${entry.attemptCount}`, "small");
-    if (history.includes("unknown")) appendInert(item, "p", "The reply was lost after the order was saved. The write was not repeated; a status read found the existing order.", "notice");
+    if (history.includes("unknown")) {
+      const text = entry.status === "reconciled"
+        ? "The reply was lost after the order was saved. The write was not repeated; a status read found the existing order."
+        : "The reply was lost, so the outcome is unknown. The write was not repeated, and no status read has found the order yet.";
+      appendInert(item, "p", text, "notice");
+    }
   }
 }
 
