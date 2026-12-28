@@ -127,7 +127,11 @@ Click **Reserve the gift pickup (simulate a lost reply)**.
 3. In the Pesisir window: the order shows the three items, the pickup place and **Total:
    Rp 245.000 (simulated)**. Type any pickup name, for example `Rina`, and click **Confirm
    simulated order**.
-4. The window reports that the reply was lost.
+4. The window reports that the reply was lost, then closes.
+5. A second prompt says Pesisir Karya will open its own window. Click **Open Pesisir Karya…**
+   again. A small window says "Pesisir Karya is checking your simulated order" and closes by
+   itself. This is the status read. It runs in Pesisir's own window because its orders are kept
+   in Pesisir's own browser storage.
 
 **Expect:**
 - In the **Transaction** tab, the timeline reads proposed → unknown → reconciled.

@@ -173,7 +173,7 @@ The concierge is now **Pangandaran Hub**: folder `examples/pangandaran_hub`, net
   - [x] 17.2 Replace local origin placeholders and rebuild all generated outputs (pangandaran_hub/origins.json and tools/set-origins.mjs dev|prod; committed state is prod)
   - [x] 17.3 Test CORS, bridge framing, redirects and CSP (live: CORS * on public files, sandbox CSP via vercel.json, bridge frames load; redirect refusal tested locally)
   - [ ] 17.4 Run conformance checks for all sites
-  - [ ] 17.5 Run production cross-site browser tests from a fresh profile (ORIGINS=prod check-ui.mjs passes on Vercel. Open: lost-reply reconciliation fails live, because *.vercel.app sites are separate sites and the embedded Pesisir frame gets partitioned storage, so it cannot read the order its popup saved)
+  - [x] 17.5 Run production cross-site browser tests from a fresh profile (ORIGINS=prod check-ui.mjs and run-demo.mjs pass on Vercel, including lost-reply reconciliation; the status read now runs in Pesisir's own window because *.vercel.app frames get partitioned storage)
   - [ ] 17.6 Confirm hosting through January 18, 2027
   - _Requirements: 2, 4, 16_
 
