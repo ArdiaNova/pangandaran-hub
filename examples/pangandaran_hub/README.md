@@ -55,6 +55,20 @@ node tools/set-origins.mjs dev    # before local testing
 node tools/set-origins.mjs prod   # before committing
 ```
 
+## Implemented, simulated and future
+
+- **Implemented:** four independently hosted sites and networks; separate consent per business;
+  minimal field sharing; closed peer policy and redirect refusal; visible ranking with commission
+  excluded; fee and commission disclosure; safety swaps; route-aware pickup; Pesisir's own
+  confirmation window; idempotent orders and unknown-outcome reconciliation; the scripted
+  Instant Demo; Live AI with your own provider; the Partner Kit and the Outcome Ledger.
+- **Simulated:** every business, price, availability record, tide condition, stock count,
+  commission and reservation. Orders are kept in the visitor's browser, not on a server. No
+  payment is taken.
+- **Future:** real businesses joining with permission, server-side orders, CSV import,
+  authorized connectors to booking systems, Bahasa Indonesia labels. No local business owners
+  have been interviewed yet, so the commercial terms are assumptions.
+
 ## Two modes
 
 - **Instant Demo.** A scripted local model drives the real agent networks and the real action

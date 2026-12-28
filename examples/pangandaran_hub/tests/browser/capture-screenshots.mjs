@@ -12,6 +12,8 @@ const browser = await Browser.launch({ port: 9520 });
 const send = (page, method, params) => browser.client.send(method, params, page.sessionId);
 async function viewport(page, width, height, mobile = false) {
   await send(page, "Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: mobile ? 2 : 1, mobile });
+  // Smooth scrolling moves elements after the driver has measured them, so clicks miss.
+  await page.eval(`document.documentElement.style.scrollBehavior = "auto"`).catch(() => {});
   await sleep(400);
 }
 async function shot(page, name, selector = null, pad = 12) {
@@ -41,6 +43,7 @@ try {
   const page = await browser.open(`${ORIGINS.hub}/`);
   await viewport(page, 1280, 800);
   await page.waitFor(`document.querySelector('#assistant-status').textContent.startsWith('Ready') && !document.querySelector('#demo-button').disabled`, { what: "ready" });
+  await page.eval(`document.documentElement.style.scrollBehavior = "auto"`);
   await page.eval(`scrollTo(0, 0)`); await sleep(300);
   await shot(page, "01-desktop-hero");
   await page.click("#demo-button");
@@ -75,11 +78,11 @@ try {
     if (open) { await page.click('.ns-consent button[data-d="open"]'); await sleep(1500); continue; }
     for (const t of await browser.pages()) {
       if (t.targetId === page.targetId || !t.url.startsWith(ORIGINS.gifts + "/") || seen.has(t.targetId)) continue;
-      seen.add(t.targetId);
       const popup = await browser.attach(t.targetId);
       await sleep(1200);
       const hasConfirm = await popup.eval(`!![...document.querySelectorAll('button')].find((b) => /Confirm simulated order/.test(b.textContent))`).catch(() => false);
       if (!hasConfirm) continue;
+      seen.add(t.targetId);
       await popup.eval(`(() => { const i = document.querySelector('#pickup-name'); if (i) { i.value = 'Rina'; i.dispatchEvent(new Event('input', { bubbles: true })); } })()`);
       await send(popup, "Emulation.setDeviceMetricsOverride", { width: 700, height: 650, deviceScaleFactor: 1, mobile: false });
       await sleep(300);
