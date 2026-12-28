@@ -186,13 +186,13 @@ The concierge is now **Pangandaran Hub**: folder `examples/pangandaran_hub`, net
   - _Requirements: 5, 12, 14, 17_
 
 - [ ] 19. Submission package
-  - [ ] 19.1 Write Devpost description around independent ownership and transparent incentives
-  - [ ] 19.2 State implemented, simulated and future behavior precisely
-  - [ ] 19.3 Capture desktop, mobile, consent, ranking, money and reconciliation screenshots
-  - [ ] 19.4 Write and rehearse a 1:55 video script
-  - [ ] 19.5 Record the zero-key browser demo with entrant narration and visible origins
-  - [ ] 19.6 Verify no unlicensed media, unauthorized marks or misleading claims
-  - [ ] 19.7 Test every public link anonymously
+  - [x] 19.1 Write Devpost description around independent ownership and transparent incentives (submission/devpost-description.md)
+  - [x] 19.2 State implemented, simulated and future behavior precisely (description table and hub README section)
+  - [x] 19.3 Capture desktop, mobile, consent, ranking, money and reconciliation screenshots (submission/screenshots, 11 images from the live sites; tests/browser/capture-screenshots.mjs)
+  - [x] 19.4 Write and rehearse a 1:55 video script (submission/video-script.md, about 280 words; rehearsal is yours)
+  - [ ] 19.5 Record the zero-key browser demo with entrant narration and visible origins (needs you: your voice, your screen recording, public YouTube upload)
+  - [x] 19.6 Verify no unlicensed media, unauthorized marks or misleading claims (submission/checks.md)
+  - [x] 19.7 Test every public link anonymously (34 links, all 2xx; submission/checks.md)
   - _Requirements: 17_
 
 - [ ] 20. Final checkpoint
