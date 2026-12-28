@@ -19,3 +19,8 @@ test("unknown and unresolved says so, and never claims the order was found", () 
 test("reconciled says the status read found the order", () => {
   assert.match(render("reconciled", ["proposed", "unknown", "reconciled"]), /a status read found the existing order/);
 });
+test("the record manager is shown in words, not as a data id", async () => {
+  const { managerLabel } = await import("../js/package-view.js");
+  assert.equal(managerLabel("pangandaran_hub"), "Pangandaran Hub");
+  assert.equal(managerLabel("business"), "the business itself");
+});

@@ -168,21 +168,21 @@ The concierge is now **Pangandaran Hub**: folder `examples/pangandaran_hub`, net
   - [ ] 16.5 Do not add real names, logos or data without explicit permission
   - _Requirements: 5, 14, 17_
 
-- [ ] 17. Permanent deployment
+- [x] 17. Permanent deployment
   - [x] 17.1 Deploy four clean static bundles to stable HTTPS origins (Vercel: pangandaran-hub, teraslautguesthouse, samudrapangandarantours, pesisirkaryaumkm .vercel.app)
   - [x] 17.2 Replace local origin placeholders and rebuild all generated outputs (pangandaran_hub/origins.json and tools/set-origins.mjs dev|prod; committed state is prod)
   - [x] 17.3 Test CORS, bridge framing, redirects and CSP (live: CORS * on public files, sandbox CSP via vercel.json, bridge frames load; redirect refusal tested locally)
-  - [ ] 17.4 Run conformance checks for all sites
+  - [x] 17.4 Run conformance checks for all sites (conformance/check_site.mjs on all four live sites: PASS, no FAIL or WARN; real model request skipped, no key)
   - [x] 17.5 Run production cross-site browser tests from a fresh profile (ORIGINS=prod check-ui.mjs and run-demo.mjs pass on Vercel, including lost-reply reconciliation; the status read now runs in Pesisir's own window because *.vercel.app frames get partitioned storage)
-  - [ ] 17.6 Confirm hosting through January 18, 2027
+  - [x] 17.6 Confirm hosting through January 18, 2027 (Vercel Hobby: free, no end date, 100 GB transfer and 1M CDN requests per month; going over a limit pauses it for 30 days. Keep the four projects and the GitHub repo in place)
   - _Requirements: 2, 4, 16_
 
-- [ ] 18. Public repository and community package
+- [x] 18. Public repository and community package
   - [x] 18.1 Add explicit open-source licences (Apache-2.0 LICENSE and package.json licence in all four sites and the kit; photo credits in data/credits.json and policies pages; examples/pangandaran_hub/tests/credits.test.mjs)
   - [x] 18.2 Publish Partner Kit schemas, validator, examples and onboarding docs (pushed to github.com/ArdiaNova/pangandaran-hub, packages/ardianova-partner-kit)
   - [x] 18.3 Publish Outcome Ledger docs and test vectors (examples/pesisir_karya_umkm/docs/outcome-ledger.md and outcome-ledger.vectors.json, run by tests/vectors.test.mjs)
   - [x] 18.4 Document synthetic/live/managed data replacement (Partner Kit README, "Replacing demo records" and onboarding modes)
-  - [ ] 18.5 Run secret, licence and clean-install checks
+  - [x] 18.5 Run secret, licence and clean-install checks (fresh clone from GitHub: npm ci + all suites pass, 21 kit examples valid; no key-shaped strings outside tests, no .env tracked; Apache-2.0 in all five packages; every photo credited)
   - _Requirements: 5, 12, 14, 17_
 
 - [ ] 19. Submission package

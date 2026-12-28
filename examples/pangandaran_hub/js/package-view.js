@@ -16,8 +16,11 @@ const row = (table, label, value, className = "") => {
 };
 const scoreText = (score) => `Match ${score.total}/${score.maxTotal}`;
 
+// Who maintains a business's records, in words a visitor reads (the data holds an id).
+const MANAGERS = { pangandaran_hub: "Pangandaran Hub", business: "the business itself" };
+export const managerLabel = (id) => MANAGERS[id] ?? String(id);
 function sourceLine(parent, source) {
-  appendInert(parent, "p", `${source.businessName} · ${source.dataStatus} data · managed by ${source.managedBy}`, "source");
+  appendInert(parent, "p", `${source.businessName} · ${source.dataStatus} data · managed by ${managerLabel(source.managedBy)}`, "source");
 }
 
 function scoreList(parent, score) {
