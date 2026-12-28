@@ -196,10 +196,11 @@ The concierge is now **Pangandaran Hub**: folder `examples/pangandaran_hub`, net
   - _Requirements: 17_
 
 - [ ] 20. Final checkpoint
-  - Run everything from a clean checkout.
-  - Run Instant Demo from a fresh browser with no key.
-  - Run one Live AI smoke test.
-  - Run all conformance, generated-file, CORS, origin, privacy and secret checks.
+  - Run everything from a clean checkout. (done at daa0921: all 196 tests pass, generated files current)
+  - Run Instant Demo from a fresh browser with no key. (done on the live sites, including the reconciled reservation, no page errors)
+  - Run one Live AI smoke test. (open: needs you to run it, see below)
+  - Run all conformance, generated-file, CORS, origin, privacy and secret checks. (done: submission/checks.md)
+  - Live AI smoke test command, from examples/pangandaran_hub: `node tools/set-origins.mjs dev`, then `node tests/browser/run-live.mjs 1`, then `node tools/set-origins.mjs prod`.
   - Stop when green. Add no late feature.
 
 ## Dependency waves
