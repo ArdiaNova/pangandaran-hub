@@ -27,7 +27,7 @@ test("spot cards show activities, durations, best time and hours; prices show Rp
   assert.match(credits, /Header photo: "Pantai Pangandaran\.jpg" by Hahnsaja, CC BY-SA 4\.0/);
   assert.equal(document.querySelector("#credits").children.length, 7);
   const text = JSON.stringify(document.querySelector("#prices").children[0].children[0].children.map((tr) => tr.children.map((c) => c.textContent)));
-  assert.match(text, /Rp 350\.000 per boat of up to 6 \(approx\. \$22\)/);
+  assert.match(text, /Rp 350\.000 per boat of up to 6 \(approx\. \$19\)/);
   assert.match(text, /Free/);
 });
 

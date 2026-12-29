@@ -24,7 +24,7 @@ test("Property 11: any state that is not safety-checked is refused and stays unb
         state.date = "2027-01-02";
         state.partySize = 2;
         state.safetyStatus = status;
-        if (hasEstimate) state.estimate = { totalIdr: total, totalUsd: 1, usdRate: 16000, itineraryKey: itineraryKey(state.itinerary) };
+        if (hasEstimate) state.estimate = { totalIdr: total, totalUsd: 1, usdRate: 18000, itineraryKey: itineraryKey(state.itinerary) };
         const result = bookTour(state, spots, total);
         assert.equal(result.ok, false);
         assert.ok(result.reason.length > 0);
@@ -41,7 +41,7 @@ test("a checked, priced tour books once and shows a simulated reference", () => 
   state.date = "2027-01-02";
   state.partySize = 2;
   state.safetyStatus = SAFETY.CHECKED;
-  state.estimate = { totalIdr: 400000, totalUsd: 25, usdRate: 16000, itineraryKey: itineraryKey([stop]) };
+  state.estimate = { totalIdr: 400000, totalUsd: 25, usdRate: 18000, itineraryKey: itineraryKey([stop]) };
   const first = bookTour(state, spots, 400000);
   assert.equal(first.ok, true);
   assert.match(first.booking.ref, /^ABT-[A-Z2-9]{5}$/);
