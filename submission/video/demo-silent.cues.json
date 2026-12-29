@@ -1,0 +1,70 @@
+[
+ {
+  "video_s": 0.0,
+  "name": "hero"
+ },
+ {
+  "video_s": 12.0,
+  "name": "request"
+ },
+ {
+  "video_s": 19.0,
+  "name": "run demo"
+ },
+ {
+  "video_s": 22.0,
+  "name": "consent 1: Teras Laut"
+ },
+ {
+  "video_s": 29.5,
+  "name": "consent 2: Samudra"
+ },
+ {
+  "video_s": 35.0,
+  "name": "consent 3: Pesisir Karya"
+ },
+ {
+  "video_s": 40.0,
+  "name": "tour: high-tide swap"
+ },
+ {
+  "video_s": 55.0,
+  "name": "gifts: route-aware pickup"
+ },
+ {
+  "video_s": 66.0,
+  "name": "score breakdown"
+ },
+ {
+  "video_s": 70.0,
+  "name": "money"
+ },
+ {
+  "video_s": 82.0,
+  "name": "reserve"
+ },
+ {
+  "video_s": 88.0,
+  "name": "pesisir window"
+ },
+ {
+  "video_s": 94.0,
+  "name": "reply lost"
+ },
+ {
+  "video_s": 101.0,
+  "name": "transaction: reconciled"
+ },
+ {
+  "video_s": 106.0,
+  "name": "data: only four sites"
+ },
+ {
+  "video_s": 110.5,
+  "name": "partner kit"
+ },
+ {
+  "video_s": 0.0,
+  "name": "end"
+ }
+]

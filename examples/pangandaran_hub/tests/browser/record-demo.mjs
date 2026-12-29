@@ -38,7 +38,9 @@ const prep = async (page) => { await page.eval(CURSOR).catch(() => {}); await pa
 
 // Frame capture loop: hub page, plus the Pesisir window while it is open.
 async function shoot(page, file) {
-  const { data } = await send(page, "Page.captureScreenshot", { format: "jpeg", quality: 72 });
+  // fromSurface:false renders the page itself, so a tab that lost the compositor to a popup still
+  // gives a current frame.
+  const { data } = await send(page, "Page.captureScreenshot", { format: "jpeg", quality: 72, fromSurface: false });
   writeFileSync(`${RAW}/${file}`, Buffer.from(data, "base64"));
 }
 async function captureLoop() {
@@ -63,7 +65,12 @@ async function captureLoop() {
       // A page behind a popup stops painting and screenshots return its last frame, so bring the
       // hub back to the front as soon as the popup has closed.
       if (state.activePopup) state.hadPopup = true;
-      else if (state.hadPopup) { state.hadPopup = false; await send(state.hub, "Page.bringToFront", {}).catch(() => {}); }
+      else if (state.hadPopup) {
+        state.hadPopup = false;
+        await send(state.hub, "Page.bringToFront", {}).catch(() => {});
+        await send(state.hub, "Page.setWebLifecycleState", { state: "active" }).catch(() => {});
+        await send(state.hub, "Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: 1, mobile: false }).catch(() => {});
+      }
     }
     if (state.hub) {
       const i = String(n++).padStart(5, "0");
@@ -85,7 +92,8 @@ async function captureLoop() {
 }
 
 // Small helpers that behave like a visitor.
-const hold = async (s) => { await sleep(s * 1000); };
+const FAST = process.env.FAST === "1";
+const hold = async (s) => { await sleep(s * 1000 * (FAST ? 0.08 : 1)); };
 async function scrollTo(page, selector, block = "start", offset = 0) {
   await page.eval(`(() => { const e = document.querySelector(${JSON.stringify(selector)}); if (!e) return; const r = e.getBoundingClientRect(); const target = scrollY + r.top - ${block === "center" ? "(innerHeight - r.height) / 2" : "16"} + ${offset}; const from = scrollY, steps = 14; let i = 0; const tick = () => { i += 1; scrollTo(0, from + (target - from) * (i / steps)); if (i < steps) requestAnimationFrame(tick); }; tick(); })()`);
   await hold(0.7);
@@ -103,6 +111,40 @@ async function waitFor(page, expr, what, timeout = 90000) {
   await page.waitFor(expr, { timeout, what });
   const to = now();
   if (to - from > 1.5) skips.push({ from: Number((from + 0.3).toFixed(2)), to: Number(to.toFixed(2)), what });
+}
+
+// A tab that stops repainting after a popup closed still answers script. Detect it by changing the
+// page and checking the picture changes, and try fixes until it does. Logs which one worked.
+async function repaints(page) {
+  const one = (await send(page, "Page.captureScreenshot", { format: "jpeg", quality: 40, fromSurface: false })).data;
+  // A marker fixed to the viewport, so it shows wherever the page is scrolled.
+  await page.eval(`(() => { let m = document.getElementById("__probe"); if (!m) { m = document.createElement("div"); m.id = "__probe"; m.style.cssText = "position:fixed;left:0;top:0;width:120px;height:120px;z-index:2147483646;pointer-events:none"; document.body.append(m); } m.style.background = "#" + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, "0"); })()`);
+  await sleep(350);
+  const two = (await send(page, "Page.captureScreenshot", { format: "jpeg", quality: 40, fromSurface: false })).data;
+  await page.eval(`document.getElementById("__probe")?.remove()`);
+  return one !== two;
+}
+const FIXES = {
+  bringToFront: (page) => send(page, "Page.bringToFront", {}),
+  activateTarget: (page) => browser.client.send("Target.activateTarget", { targetId: page.targetId }),
+  lifecycle: async (page) => { await send(page, "Page.setWebLifecycleState", { state: "frozen" }).catch(() => {}); await send(page, "Page.setWebLifecycleState", { state: "active" }); },
+  focusToggle: async (page) => { await send(page, "Emulation.setFocusEmulationEnabled", { enabled: false }); await send(page, "Emulation.setFocusEmulationEnabled", { enabled: true }); },
+  metrics: async (page) => { await send(page, "Emulation.clearDeviceMetricsOverride", {}); await send(page, "Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: 1, mobile: false }); },
+  newViewport: (page) => send(page, "Emulation.setDeviceMetricsOverride", { width: W, height: H + 1, deviceScaleFactor: 1, mobile: false }).then(() => send(page, "Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: 1, mobile: false })),
+};
+async function ensureFresh(page, where) {
+  if (await repaints(page)) { log(`repaint ok (${where})`); return; }
+  log(`FROZEN at ${where}`);
+  const diag = await page.eval(`new Promise((resolve) => { let frames = 0; const t0 = performance.now(); const tick = () => { frames += 1; if (performance.now() - t0 < 500) requestAnimationFrame(tick); else resolve(JSON.stringify({ visibility: document.visibilityState, focus: document.hasFocus(), rafIn500ms: frames, scrollY, openers: !!window.opener })); }; requestAnimationFrame(tick); setTimeout(() => resolve(JSON.stringify({ visibility: document.visibilityState, focus: document.hasFocus(), rafIn500ms: frames, timedOut: true })), 1500); })`).catch((e) => String(e.message));
+  log("  page state:", diag);
+  log("  popups known:", state.popups.size, "targets:", JSON.stringify((await browser.pages()).map((t) => t.url.slice(0, 60))));
+  for (const [name, fix] of Object.entries(FIXES)) {
+    await fix(page).catch((e) => log(`  ${name} threw: ${e.message}`));
+    await sleep(500);
+    if (await repaints(page)) { log(`  fixed by ${name}`); return; }
+    log(`  ${name}: still frozen`);
+  }
+  throw new Error(`The hub tab stayed frozen at ${where}; no fix worked.`);
 }
 
 const capture = captureLoop();
@@ -195,6 +237,8 @@ try {
   await popup.click('[data-pick="1"]');
   cue("reply lost");
   await hold(3);
+  await sleep(2500);
+  await ensureFresh(page, "after the confirmation window closed");
 
   // The hub asks once more to open the window for the status read.
   await waitFor(page, `!!document.querySelector('.ns-consent button[data-d="open"]')`, "second open-window prompt", 60000);
@@ -203,12 +247,14 @@ try {
   await page.click('.ns-consent button[data-d="open"]');
   await waitFor(page, `/reconciled/.test(document.querySelector('#ledger').innerText)`, "reconciliation", 60000);
   await hold(1);
-  await send(page, "Page.bringToFront", {}).catch(() => {});
+  await sleep(2500);
+  await ensureFresh(page, "after the status window closed");
   cue("transaction: reconciled");
   await page.eval(`document.querySelector('#tab-transaction').click()`);
   await scrollTo(page, ".proof", "start", -10);
   await hold(6.5);
 
+  await ensureFresh(page, "before the Data tab");
   cue("data: only four sites");
   await page.eval(`document.querySelector('#tab-data').click()`);
   await scrollTo(page, ".proof", "start", -10);
