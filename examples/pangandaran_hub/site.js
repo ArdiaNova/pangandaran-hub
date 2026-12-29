@@ -8,7 +8,7 @@ import { renderLedger, renderMoneyProof, renderPackage } from "./js/package-view
 import { initTabs } from "./js/proof-tabs.js";
 import { demoRequest } from "./js/requests.js";
 import { formatIdr } from "./js/format.js";
-import { HUB_ORIGIN, PEERS, peerNetworkUrl } from "./js/peers.js";
+import { HUB_ORIGIN, PEERS } from "./js/peers.js";
 import { noticeForTraceEvent } from "./js/provider-notice.js";
 import { appendInert, renderInert } from "./js/render.js";
 import { installRedirectRefusal, installRequestGuard } from "./js/request-guard.js";
@@ -51,7 +51,6 @@ export class Concierge {
       link.rel = "noopener noreferrer";
       link.textContent = `${peer.origin}/`;
       item.append(link);
-      appendInert(item, "p", `Network: ${peerNetworkUrl(peer)}`, "small");
       list.append(item);
     }
   }
