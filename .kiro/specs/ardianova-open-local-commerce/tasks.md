@@ -153,9 +153,9 @@ The concierge is now **Pangandaran Hub**: folder `examples/pangandaran_hub`, net
   - _Requirements: 2, 3, 4, 5, 9, 10, 12, 16_
 
 - [ ] 15. Live AI compatibility
-  - [ ] 15.1 Choose one current tool-capable model and compatible production CSP allowlist
-  - [ ] 15.2 Run the primary flow at least five times and record success/latency
-  - [ ] 15.3 Fix instruction and schema failures without weakening page-code validation
+  - [x] 15.1 Choose one current tool-capable model and compatible production CSP allowlist (DeepSeek `deepseek-flash` via https://api.deepseek.com, which allows browser requests from both hub origins. Non-thinking mode is required: js/provider-tuning.js adds it. With it a full trip takes 32-38 s, median 1-1.5 s per call)
+  - [ ] 15.2 Run the primary flow at least five times and record success/latency (4 runs so far: all finish in time and contact all three businesses, but none yields a complete package, see 15.3)
+  - [ ] 15.3 Fix instruction and schema failures without weakening page-code validation (FOUND: the business networks never tell their agents to end with RESULT_JSON; only the scripted demo model adds it. A real model answers in prose, the concierge passes prose to compose_package, and page validation correctly rejects it. Fix needs a decision: see summary)
   - [x] 15.4 Verify no-key, 401, 404, 429 and provider-offline guidance (tests/browser/check-provider-errors.mjs; 429 seen live. A 404 from this gateway has no CORS headers, so the page shows the generic "cannot connect, check URL and CORS" guidance, not a 404-specific message)
   - [x] 15.5 Keep submission demo independent of provider availability (Instant Demo uses no provider and contacts only the four site origins; tests/browser/check-ui.mjs)
   - _Requirements: 4, 16_

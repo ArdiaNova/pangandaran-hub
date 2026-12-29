@@ -12,6 +12,7 @@ import { HUB_ORIGIN, PEERS, peerNetworkUrl } from "./js/peers.js";
 import { noticeForTraceEvent } from "./js/provider-notice.js";
 import { appendInert, renderInert } from "./js/render.js";
 import { installRedirectRefusal, installRequestGuard } from "./js/request-guard.js";
+import { installProviderTuning } from "./js/provider-tuning.js";
 import { applyToEngine, ProviderStore, SettingsModal } from "./js/settings-modal.js";
 import { ConciergeState } from "./js/state.js";
 import { createTracePanel } from "./js/trace-panel.js";
@@ -200,6 +201,7 @@ export class Concierge {
 
   static async start() {
     installRedirectRefusal({ origins: Object.values(PEERS).map((p) => p.origin) });
+    installProviderTuning();
     if (location.origin !== HUB_ORIGIN) Concierge.showWrongOrigin();
     Concierge.renderSites();
     Concierge.renderRequest();

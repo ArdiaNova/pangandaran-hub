@@ -20,14 +20,16 @@ const PROMPT = `Plan my trip with all three businesses. Everything you need is h
 
 async function oneRun(n) {
   const browser = await Browser.launch({ port: 9460 + n });
-  const authHosts = new Set(), statuses = [], ids = new Map();
+  const authHosts = new Set(), statuses = [], ids = new Map(), callStart = new Map(), latencies = [];
   browser.client.onEvent((e) => {
     if (e.method === "Network.requestWillBeSent") {
       const host = new URL(e.params.request.url).host;
       ids.set(e.params.requestId, host);
+      if (host === LLM_HOST && e.params.request.method === "POST") callStart.set(e.params.requestId, e.params.timestamp);
       if (Object.keys(e.params.request.headers ?? {}).some((h) => h.toLowerCase() === "authorization")) authHosts.add(host);
     }
     if (e.method === "Network.requestWillBeSentExtraInfo" && Object.keys(e.params.headers ?? {}).some((h) => h.toLowerCase() === "authorization")) { const h = ids.get(e.params.requestId); if (h) authHosts.add(h); }
+    if (e.method === "Network.loadingFinished" && callStart.has(e.params.requestId)) latencies.push(Number((e.params.timestamp - callStart.get(e.params.requestId)).toFixed(1)));
     if (e.method === "Network.responseReceived" && ids.get(e.params.requestId) === LLM_HOST && e.params.response.url.includes("/chat/completions")) statuses.push(e.params.response.status);
   });
   const page = await browser.open(SITE);
@@ -55,12 +57,13 @@ async function oneRun(n) {
     result.ok = Boolean(await page.eval(DONE));
     result.seconds = Math.round((Date.now() - started) / 1000);
     result.consentPorts = consent;
-    result.package = result.ok ? (await page.eval(`document.querySelector('#package').innerText`)).split("\n").slice(0, 3).join(" | ") : null;
+    result.package = result.ok ? (await page.eval(`document.querySelector("#package").innerText`)).slice(0, 1800) : null;
     result.notice = await page.eval(`document.querySelector('#provider-notice').hidden ? null : document.querySelector('#provider-notice').innerText`);
     result.chatTail = (await page.eval(`document.querySelector('#ns-msgs').innerText`)).slice(-400);
     result.modelCalls = statuses.length;
     result.providerStatuses = [...new Set(statuses)];
     result.hostsReceivingKey = [...authHosts];
+    result.callSeconds = latencies.length ? { n: latencies.length, median: latencies.slice().sort((a, b) => a - b)[latencies.length >> 1], max: Math.max(...latencies), total: Number(latencies.reduce((a, b) => a + b, 0).toFixed(1)) } : null;
     result.pageOrigins = [...new Set(browser.requests.map((r) => new URL(r.url).origin).filter((o) => o.startsWith("http")))];
     result.errors = browser.errors.map((e) => e.text.slice(0, 160)).slice(0, 5);
   } catch (error) { result.error = error.message; } finally { await browser.close(); }
