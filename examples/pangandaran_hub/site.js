@@ -13,6 +13,7 @@ import { noticeForTraceEvent } from "./js/provider-notice.js";
 import { appendInert, renderInert } from "./js/render.js";
 import { installRedirectRefusal, installRequestGuard } from "./js/request-guard.js";
 import { installProviderTuning } from "./js/provider-tuning.js";
+import { PeerReceipts } from "./js/peer-receipts.js";
 import { applyToEngine, ProviderStore, SettingsModal } from "./js/settings-modal.js";
 import { ConciergeState } from "./js/state.js";
 import { createTracePanel } from "./js/trace-panel.js";
@@ -91,6 +92,7 @@ export class Concierge {
   static newChat() {
     $("#ns-newchat")?.click();
     ConciergeState.shared.reset();
+    PeerReceipts.reset();
     Concierge.seen.clear();
     Concierge.contacted.clear();
   }
@@ -147,6 +149,7 @@ export class Concierge {
 
   static onTrace(event) {
     if (event.kind === "run" && event.phase === "start") {
+      if (!event.parent) PeerReceipts.reset();
       Concierge.running = true;
       Concierge.showNotice("");
       Concierge.refreshButtons();
@@ -235,6 +238,7 @@ export class Concierge {
         ...(saved.apiKey ? { byokKey: saved.apiKey, router: saved.baseUrl, model: saved.model } : {}),
       });
       Concierge.engine = booted.engine;
+      PeerReceipts.watch(booted.engine.actions, Object.values(PEERS).map((p) => p.origin));
       Concierge.realMock = Boolean(booted.engine.mockLLM);
       const greeting = document.querySelector("#ns-msgs .ns-msg.bot");
       if (greeting) renderInert(greeting, "Press “Run complete demo” above, or switch to Live AI to ask your own question. Each business asks for your approval before it is contacted.");

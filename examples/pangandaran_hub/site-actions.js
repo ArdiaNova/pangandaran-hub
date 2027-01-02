@@ -4,6 +4,7 @@ import { DataStore } from "./js/data-store.js";
 import { formatIdr } from "./js/format.js";
 import { composePackage, BUSINESS } from "./js/package.js";
 import { outcomeFor } from "./js/peer-parse.js";
+import { PeerReceipts } from "./js/peer-receipts.js";
 import { giftRequest, stayRequest, tourRequest } from "./js/requests.js";
 import { PEERS, peerNetworkUrl } from "./js/peers.js";
 import { ConciergeState } from "./js/state.js";
@@ -73,11 +74,13 @@ export class SiteActions {
     };
     const origins = { stay: null, tour: null, gifts: null };
     const status = Object.fromEntries((args.peer_status ?? []).map((p) => [p.kind, p]));
-    const outcomes = {
-      stay: outcomeFor("stay", args.stay_result_json, status.stay?.status, status.stay?.reason, origins),
-      tour: outcomeFor("tour", args.tour_result_json, status.tour?.status, status.tour?.reason, origins),
-      gifts: outcomeFor("gifts", args.gifts_result_json, status.gifts?.status, status.gifts?.reason, origins),
+    // A business's own action results, received over its bridge, come first. The model's copy is
+    // used only when this page saw none (as when another runner drives the actions).
+    const outcome = (kind, text) => {
+      const own = PeerReceipts.resultFor(kind, PEERS);
+      return own ? { status: "ok", result: own, origin: PEERS[kind].origin } : outcomeFor(kind, text, status[kind]?.status, status[kind]?.reason, origins);
     };
+    const outcomes = { stay: outcome("stay", args.stay_result_json), tour: outcome("tour", args.tour_result_json), gifts: outcome("gifts", args.gifts_result_json) };
     const pack = composePackage({ request, outcomes, economics });
     SiteActions.state.request = request;
     SiteActions.state.package = pack;
